@@ -35,7 +35,8 @@ export const Route = createFileRoute("/cheatsheets/$topicId")({
 });
 
 function TopicPage() {
-  const { topic } = Route.useLoaderData();
+  const data = Route.useLoaderData() as { topic: import("@/lib/types").Topic };
+  const topic = data.topic;
   const Icon = (Icons as unknown as Record<string, Icons.LucideIcon>)[topic.icon] ?? Icons.BookOpen;
   const visit = useProgress((s) => s.visit);
 
