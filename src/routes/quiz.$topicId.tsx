@@ -51,9 +51,6 @@ function QuizSession() {
       setSelected(null);
     } else {
       setDone(true);
-      saveQuiz({ topicId, score: score + (selected === q.correct ? 0 : 0), total: questions.length, at: Date.now() });
-      // (score state already updated for the current question above)
-      // Save with final value
       saveQuiz({ topicId, score, total: questions.length, at: Date.now() });
     }
   };
