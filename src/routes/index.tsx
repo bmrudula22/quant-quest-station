@@ -1,26 +1,197 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { topics } from "@/data/topics";
+import { TopicCard } from "@/components/TopicCard";
+import { dailyTips, questionsOfTheDay, pickByDay } from "@/data/tips";
+import { useProgress } from "@/store/progress";
+import { useEffect, useState } from "react";
+import { Sparkles, Flame, BookOpen, Brain, Bookmark, BarChart3, ArrowRight, Lightbulb, HelpCircle } from "lucide-react";
+import { useBookmarks } from "@/store/bookmarks";
+import { getTopic } from "@/data/topics";
 
 export const Route = createFileRoute("/")({
-  component: Index,
+  head: () => ({
+    meta: [
+      { title: "Home — Data Analyst Pocket Cheat Sheet" },
+      { name: "description", content: "Your dashboard for SQL, Python, Pandas and Excel cheat sheets, quizzes and interview prep." },
+      { property: "og:title", content: "Data Analyst Pocket Cheat Sheet" },
+      { property: "og:description", content: "Cheat sheets, interview prep, quizzes for data analysts." },
+    ],
+  }),
+  component: Home,
 });
 
-// IMPORTANT: Replace this placeholder. For sites with multiple pages (About, Services, Contact, etc.),
-// create separate route files (about.tsx, services.tsx, contact.tsx) — don't put all pages in this file.
-function PlaceholderIndex() {
+function Home() {
+  const tip = pickByDay(dailyTips);
+  const qotd = pickByDay(questionsOfTheDay);
+  const recent = useProgress((s) => s.recent);
+  const streak = useProgress((s) => s.streak.count);
+  const scores = useProgress((s) => s.scores);
+  const bookmarks = useBookmarks((s) => s.items);
+  const readCount = useProgress((s) => Object.keys(s.read).length);
+
+  const [showAnswer, setShowAnswer] = useState(false);
+
+  useEffect(() => {
+    useProgress.getState().pingStreak();
+  }, []);
+
+  const featured = topics.filter((t) => !t.comingSoon);
+
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div className="px-4 lg:px-8 py-6 lg:py-8 max-w-7xl mx-auto space-y-8">
+      {/* Hero */}
+      <section className="relative overflow-hidden rounded-3xl bg-gradient-primary text-primary-foreground p-6 lg:p-10 shadow-elegant">
+        <div className="absolute -top-20 -right-20 size-72 rounded-full bg-white/10 blur-3xl" />
+        <div className="absolute -bottom-16 -left-10 size-64 rounded-full bg-white/10 blur-3xl" />
+        <div className="relative max-w-2xl">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur text-xs font-medium">
+            <Sparkles className="size-3.5" /> Pocket-sized data analyst playbook
+          </div>
+          <h1 className="mt-4 text-3xl lg:text-5xl font-bold leading-tight">
+            Master the data analyst toolkit, one cheat sheet at a time.
+          </h1>
+          <p className="mt-3 text-base lg:text-lg text-primary-foreground/85">
+            SQL, Python, Pandas, Excel — plus interview questions, quizzes and progress tracking.
+            Built for beginners, students and interview prep.
+          </p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Link
+              to="/cheatsheets"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white text-foreground font-medium shadow-md hover:shadow-lg transition-shadow"
+            >
+              Browse cheat sheets <ArrowRight className="size-4" />
+            </Link>
+            <Link
+              to="/quiz"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/15 backdrop-blur border border-white/30 font-medium hover:bg-white/25 transition-colors"
+            >
+              Take a quiz
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Quick stats */}
+      <section className="grid grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-4">
+        <StatCard icon={Flame} label="Daily streak" value={`${streak} day${streak === 1 ? "" : "s"}`} accent="text-difficulty-advanced" />
+        <StatCard icon={BookOpen} label="Sections read" value={String(readCount)} accent="text-primary" />
+        <StatCard icon={Brain} label="Quizzes taken" value={String(scores.length)} accent="text-difficulty-intermediate" />
+        <StatCard icon={Bookmark} label="Bookmarks" value={String(bookmarks.length)} accent="text-difficulty-beginner" />
+      </section>
+
+      {/* Daily tip + QOTD */}
+      <section className="grid lg:grid-cols-2 gap-4">
+        <div className="rounded-2xl border border-border bg-card p-5 shadow-card">
+          <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground uppercase tracking-wider">
+            <Lightbulb className="size-4 text-warning" /> Daily tip
+          </div>
+          <p className="mt-2 text-base leading-relaxed">{tip}</p>
+        </div>
+        <div className="rounded-2xl border border-border bg-card p-5 shadow-card">
+          <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground uppercase tracking-wider">
+            <HelpCircle className="size-4 text-primary" /> Question of the day
+          </div>
+          <p className="mt-2 text-base font-medium">{qotd.q}</p>
+          {showAnswer ? (
+            <p className="mt-2 text-sm text-muted-foreground leading-relaxed animate-fade-in">{qotd.a}</p>
+          ) : (
+            <button
+              onClick={() => setShowAnswer(true)}
+              className="mt-3 text-sm text-primary hover:underline"
+            >
+              Show answer →
+            </button>
+          )}
+        </div>
+      </section>
+
+      {/* Continue learning */}
+      {recent.length > 0 && (
+        <section>
+          <SectionHeader title="Continue learning" link={{ to: "/cheatsheets", label: "View all" }} />
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-4">
+            {recent.slice(0, 3).map((r) => {
+              const t = getTopic(r.topicId);
+              return t ? <TopicCard key={r.topicId} topic={t} /> : null;
+            })}
+          </div>
+        </section>
+      )}
+
+      {/* Topics */}
+      <section>
+        <SectionHeader title="Core modules" subtitle="Built deep for v1" />
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 mt-4">
+          {featured.map((t) => (
+            <TopicCard key={t.id} topic={t} />
+          ))}
+        </div>
+      </section>
+
+      {/* Coming soon */}
+      <section>
+        <SectionHeader title="Coming soon" subtitle="More modules in the pipeline" />
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 mt-4">
+          {topics.filter((t) => t.comingSoon).map((t) => (
+            <TopicCard key={t.id} topic={t} />
+          ))}
+        </div>
+      </section>
+
+      {/* Quick access */}
+      <section>
+        <SectionHeader title="Quick access" />
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-4">
+          <QuickLink to="/quiz" icon={Brain} label="Quiz mode" desc="Test yourself with MCQs" />
+          <QuickLink to="/interview" icon={HelpCircle} label="Interview prep" desc="Common questions & answers" />
+          <QuickLink to="/favorites" icon={Bookmark} label="Favorites" desc="Your bookmarked items" />
+          <QuickLink to="/progress" icon={BarChart3} label="Progress" desc="Streak, scores, badges" />
+        </div>
+      </section>
     </div>
   );
 }
 
-function Index() {
-  return <PlaceholderIndex />;
+function SectionHeader({ title, subtitle, link }: { title: string; subtitle?: string; link?: { to: string; label: string } }) {
+  return (
+    <div className="flex items-end justify-between">
+      <div>
+        <h2 className="text-lg lg:text-xl font-semibold">{title}</h2>
+        {subtitle && <p className="text-sm text-muted-foreground mt-0.5">{subtitle}</p>}
+      </div>
+      {link && (
+        <Link to={link.to} className="text-sm text-primary hover:underline inline-flex items-center gap-1">
+          {link.label} <ArrowRight className="size-3.5" />
+        </Link>
+      )}
+    </div>
+  );
+}
+
+function StatCard({ icon: Icon, label, value, accent }: { icon: React.ComponentType<{ className?: string }>; label: string; value: string; accent: string }) {
+  return (
+    <div className="rounded-2xl border border-border bg-card p-4 shadow-card">
+      <Icon className={`size-5 ${accent}`} />
+      <div className="text-2xl font-semibold mt-2">{value}</div>
+      <div className="text-xs text-muted-foreground">{label}</div>
+    </div>
+  );
+}
+
+function QuickLink({ to, icon: Icon, label, desc }: { to: string; icon: React.ComponentType<{ className?: string }>; label: string; desc: string }) {
+  return (
+    <Link
+      to={to}
+      className="group rounded-2xl border border-border bg-card p-4 shadow-card hover-lift flex items-start gap-3"
+    >
+      <div className="size-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center">
+        <Icon className="size-5" />
+      </div>
+      <div className="min-w-0">
+        <div className="font-medium text-sm">{label}</div>
+        <div className="text-xs text-muted-foreground">{desc}</div>
+      </div>
+      <ArrowRight className="size-4 ml-auto text-muted-foreground transition-transform group-hover:translate-x-0.5" />
+    </Link>
+  );
 }

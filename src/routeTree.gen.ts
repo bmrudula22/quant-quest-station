@@ -10,33 +10,53 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CheatsheetsIndexRouteImport } from './routes/cheatsheets.index'
+import { Route as CheatsheetsTopicIdRouteImport } from './routes/cheatsheets.$topicId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CheatsheetsIndexRoute = CheatsheetsIndexRouteImport.update({
+  id: '/cheatsheets/',
+  path: '/cheatsheets/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CheatsheetsTopicIdRoute = CheatsheetsTopicIdRouteImport.update({
+  id: '/cheatsheets/$topicId',
+  path: '/cheatsheets/$topicId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/cheatsheets/$topicId': typeof CheatsheetsTopicIdRoute
+  '/cheatsheets/': typeof CheatsheetsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/cheatsheets/$topicId': typeof CheatsheetsTopicIdRoute
+  '/cheatsheets': typeof CheatsheetsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/cheatsheets/$topicId': typeof CheatsheetsTopicIdRoute
+  '/cheatsheets/': typeof CheatsheetsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/cheatsheets/$topicId' | '/cheatsheets/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/cheatsheets/$topicId' | '/cheatsheets'
+  id: '__root__' | '/' | '/cheatsheets/$topicId' | '/cheatsheets/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CheatsheetsTopicIdRoute: typeof CheatsheetsTopicIdRoute
+  CheatsheetsIndexRoute: typeof CheatsheetsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,12 +68,38 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/cheatsheets/': {
+      id: '/cheatsheets/'
+      path: '/cheatsheets'
+      fullPath: '/cheatsheets/'
+      preLoaderRoute: typeof CheatsheetsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cheatsheets/$topicId': {
+      id: '/cheatsheets/$topicId'
+      path: '/cheatsheets/$topicId'
+      fullPath: '/cheatsheets/$topicId'
+      preLoaderRoute: typeof CheatsheetsTopicIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CheatsheetsTopicIdRoute: CheatsheetsTopicIdRoute,
+  CheatsheetsIndexRoute: CheatsheetsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
