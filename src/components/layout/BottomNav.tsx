@@ -22,12 +22,20 @@ export function BottomNav() {
               <Link
                 to={item.to}
                 className={cn(
-                  "flex flex-col items-center justify-center gap-1 py-2.5 text-[11px] transition-colors",
+                  "relative flex flex-col items-center justify-center gap-1 py-2.5 text-[11px] transition-all duration-200",
                   active ? "text-primary" : "text-muted-foreground hover:text-foreground",
                 )}
               >
-                <item.icon className={cn("size-5", active && "scale-110")} />
-                {item.label}
+                {active && (
+                  <span className="absolute top-0 left-1/2 -translate-x-1/2 w-8 h-0.5 rounded-b-full bg-gradient-primary" />
+                )}
+                <item.icon
+                  className={cn(
+                    "size-5 transition-transform duration-200",
+                    active && "scale-110 -translate-y-0.5",
+                  )}
+                />
+                <span className={cn("transition-all", active && "font-medium")}>{item.label}</span>
               </Link>
             </li>
           );

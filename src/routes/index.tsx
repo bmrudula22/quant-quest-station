@@ -4,9 +4,12 @@ import { TopicCard } from "@/components/TopicCard";
 import { dailyTips, questionsOfTheDay, pickByDay } from "@/data/tips";
 import { useProgress } from "@/store/progress";
 import { useEffect, useState } from "react";
-import { Sparkles, Flame, BookOpen, Brain, Bookmark, BarChart3, ArrowRight, Lightbulb, HelpCircle } from "lucide-react";
+import { Sparkles, BookOpen, Brain, Bookmark, BarChart3, ArrowRight, Lightbulb, HelpCircle } from "lucide-react";
 import { useBookmarks } from "@/store/bookmarks";
 import { getTopic } from "@/data/topics";
+import { XPBar } from "@/components/XPBar";
+import { MissionWidget } from "@/components/MissionWidget";
+import { ActivityHeatmap } from "@/components/ActivityHeatmap";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -24,10 +27,10 @@ function Home() {
   const tip = pickByDay(dailyTips);
   const qotd = pickByDay(questionsOfTheDay);
   const recent = useProgress((s) => s.recent);
-  const streak = useProgress((s) => s.streak.count);
   const scores = useProgress((s) => s.scores);
   const bookmarks = useBookmarks((s) => s.items);
   const readCount = useProgress((s) => Object.keys(s.read).length);
+  const streak = useProgress((s) => s.streak.count);
 
   const [showAnswer, setShowAnswer] = useState(false);
 
@@ -36,9 +39,11 @@ function Home() {
   }, []);
 
   const featured = topics.filter((t) => !t.comingSoon);
+  const quant = topics.filter((t) => t.id.startsWith("quant-"));
+  const otherSoon = topics.filter((t) => t.comingSoon && !t.id.startsWith("quant-"));
 
   return (
-    <div className="px-4 lg:px-8 py-6 lg:py-8 max-w-7xl mx-auto space-y-8">
+    <div className="px-4 lg:px-8 py-6 lg:py-8 max-w-7xl mx-auto space-y-8 animate-fade-in">
       {/* Hero */}
       <section className="relative overflow-hidden rounded-3xl bg-gradient-primary text-primary-foreground p-6 lg:p-10 shadow-elegant">
         <div className="absolute -top-20 -right-20 size-72 rounded-full bg-white/10 blur-3xl" />
@@ -71,13 +76,24 @@ function Home() {
         </div>
       </section>
 
+      {/* XP + Mission */}
+      <section className="grid lg:grid-cols-3 gap-4">
+        <div className="lg:col-span-2">
+          <XPBar />
+        </div>
+        <MissionWidget />
+      </section>
+
       {/* Quick stats */}
       <section className="grid grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-4">
-        <StatCard icon={Flame} label="Daily streak" value={`${streak} day${streak === 1 ? "" : "s"}`} accent="text-difficulty-advanced" />
-        <StatCard icon={BookOpen} label="Sections read" value={String(readCount)} accent="text-primary" />
-        <StatCard icon={Brain} label="Quizzes taken" value={String(scores.length)} accent="text-difficulty-intermediate" />
-        <StatCard icon={Bookmark} label="Bookmarks" value={String(bookmarks.length)} accent="text-difficulty-beginner" />
+        <StatCard label="Daily streak" value={`${streak}d`} sub="🔥 keep it going" />
+        <StatCard label="Sections read" value={String(readCount)} sub="across all topics" />
+        <StatCard label="Quizzes taken" value={String(scores.length)} sub="practice makes perfect" />
+        <StatCard label="Bookmarks" value={String(bookmarks.length)} sub="saved for later" />
       </section>
+
+      {/* Activity heatmap */}
+      <ActivityHeatmap />
 
       {/* Daily tip + QOTD */}
       <section className="grid lg:grid-cols-2 gap-4">
@@ -120,7 +136,7 @@ function Home() {
 
       {/* Topics */}
       <section>
-        <SectionHeader title="Core modules" subtitle="Built deep for v1" />
+        <SectionHeader title="Core modules" subtitle="Built deep — start here" />
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 mt-4">
           {featured.map((t) => (
             <TopicCard key={t.id} topic={t} />
@@ -128,11 +144,21 @@ function Home() {
         </div>
       </section>
 
-      {/* Coming soon */}
+      {/* Quant teasers */}
       <section>
-        <SectionHeader title="Coming soon" subtitle="More modules in the pipeline" />
+        <SectionHeader title="Quant track — coming soon" subtitle="Tap a card to get notified" />
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 mt-4">
-          {topics.filter((t) => t.comingSoon).map((t) => (
+          {quant.map((t) => (
+            <TopicCard key={t.id} topic={t} />
+          ))}
+        </div>
+      </section>
+
+      {/* Other coming soon */}
+      <section>
+        <SectionHeader title="Also in the pipeline" />
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 mt-4">
+          {otherSoon.map((t) => (
             <TopicCard key={t.id} topic={t} />
           ))}
         </div>
@@ -145,7 +171,7 @@ function Home() {
           <QuickLink to="/quiz" icon={Brain} label="Quiz mode" desc="Test yourself with MCQs" />
           <QuickLink to="/interview" icon={HelpCircle} label="Interview prep" desc="Common questions & answers" />
           <QuickLink to="/favorites" icon={Bookmark} label="Favorites" desc="Your bookmarked items" />
-          <QuickLink to="/progress" icon={BarChart3} label="Progress" desc="Streak, scores, badges" />
+          <QuickLink to="/progress" icon={BarChart3} label="Progress" desc="XP, streak, badges" />
         </div>
       </section>
     </div>
@@ -168,12 +194,12 @@ function SectionHeader({ title, subtitle, link }: { title: string; subtitle?: st
   );
 }
 
-function StatCard({ icon: Icon, label, value, accent }: { icon: React.ComponentType<{ className?: string }>; label: string; value: string; accent: string }) {
+function StatCard({ label, value, sub }: { label: string; value: string; sub: string }) {
   return (
-    <div className="rounded-2xl border border-border bg-card p-4 shadow-card">
-      <Icon className={`size-5 ${accent}`} />
-      <div className="text-2xl font-semibold mt-2">{value}</div>
-      <div className="text-xs text-muted-foreground">{label}</div>
+    <div className="rounded-2xl border border-border bg-card p-4 shadow-card hover-lift">
+      <div className="text-xs text-muted-foreground uppercase tracking-wider">{label}</div>
+      <div className="text-2xl font-bold mt-1 tabular-nums">{value}</div>
+      <div className="text-[11px] text-muted-foreground mt-0.5">{sub}</div>
     </div>
   );
 }
