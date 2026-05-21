@@ -13,7 +13,12 @@ export type TopicId =
   | "eda"
   | "ml"
   | "git"
-  | "warehouse";
+  | "warehouse"
+  | "quant-prob"
+  | "quant-options"
+  | "quant-timeseries"
+  | "quant-python"
+  | "quant-portfolio";
 
 export type SectionType = "concept" | "code" | "table" | "callout" | "formula";
 

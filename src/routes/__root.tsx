@@ -12,6 +12,7 @@ import appCss from "../styles.css?url";
 import { Sidebar } from "@/components/layout/Sidebar";
 import { Topbar } from "@/components/layout/Topbar";
 import { BottomNav } from "@/components/layout/BottomNav";
+import { AssistantFAB } from "@/components/AssistantFAB";
 
 function NotFoundComponent() {
   return (
@@ -115,6 +116,7 @@ function RootComponent() {
           </main>
         </div>
         <BottomNav />
+        <AssistantFAB />
       </div>
     </QueryClientProvider>
   );

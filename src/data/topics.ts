@@ -56,6 +56,11 @@ export const topics: Topic[] = [
   stub("ml", "ML Basics", "Machine learning intro", "Regression, classification, clustering, train/test split.", "Brain", "advanced", "from-fuchsia-500 to-pink-600", 90),
   stub("git", "Git & GitHub", "Version control", "Branches, commits, pull requests, collaboration.", "GitBranch", "beginner", "from-orange-500 to-red-500", 40),
   stub("warehouse", "Data Warehousing", "ETL & modeling", "Star/Snowflake schemas, fact & dimension tables.", "Boxes", "advanced", "from-stone-500 to-zinc-700", 60),
+  stub("quant-prob", "Probability & Statistics", "Quant foundation", "Distributions, expectations, Bayes, hypothesis testing for quant interviews.", "Dices", "intermediate", "from-emerald-500 to-teal-600", 90),
+  stub("quant-options", "Options & Derivatives", "Pricing & greeks", "Black-Scholes, payoffs, delta/gamma/vega, volatility surfaces.", "TrendingUp", "advanced", "from-purple-500 to-indigo-600", 120),
+  stub("quant-timeseries", "Time Series Analysis", "Sequential data", "ARIMA, GARCH, stationarity, autocorrelation, forecasting.", "Activity", "advanced", "from-rose-500 to-pink-600", 100),
+  stub("quant-python", "Python for Quant Finance", "Quant toolkit", "NumPy, SciPy, vectorized backtesting, Monte Carlo simulations.", "Code2", "intermediate", "from-blue-500 to-cyan-600", 80),
+  stub("quant-portfolio", "Portfolio Theory", "Risk & return", "Markowitz, CAPM, Sharpe, factor models, optimization.", "Briefcase", "advanced", "from-amber-500 to-orange-600", 70),
 ];
 
 export const topicMap: Record<string, Topic> = Object.fromEntries(topics.map((t) => [t.id, t]));

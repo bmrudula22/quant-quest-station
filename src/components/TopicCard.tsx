@@ -4,7 +4,7 @@ import type { Topic } from "@/lib/types";
 import { DifficultyBadge } from "./DifficultyBadge";
 import { BookmarkButton } from "./BookmarkButton";
 import { useProgress } from "@/store/progress";
-import { Clock, ArrowRight } from "lucide-react";
+import { Clock, ArrowRight, Bell, BellRing } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export function TopicCard({ topic }: { topic: Topic }) {
@@ -13,27 +13,46 @@ export function TopicCard({ topic }: { topic: Topic }) {
   const read = useProgress((s) =>
     Object.keys(s.read).filter((k) => k.startsWith(topic.id + ":")).length,
   );
+  const notifyOn = useProgress((s) => s.notifyTopics.includes(topic.id));
+  const toggleNotify = useProgress((s) => s.toggleNotify);
   const pct = total ? Math.round((read / total) * 100) : 0;
 
-  return (
-    <Link
-      to="/cheatsheets/$topicId"
-      params={{ topicId: topic.id }}
-      className="group relative block rounded-2xl border border-border bg-card p-5 shadow-card hover-lift overflow-hidden"
-    >
+  const handleNotify = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    toggleNotify(topic.id);
+  };
+
+  const CardInner = (
+    <>
       <div className={cn("absolute -top-12 -right-12 size-32 rounded-full bg-gradient-to-br opacity-15 blur-2xl", topic.color)} />
 
       <div className="flex items-start justify-between gap-3 relative">
         <div className={cn("size-11 rounded-xl flex items-center justify-center bg-gradient-to-br text-white shadow-md", topic.color)}>
           <Icon className="size-5" />
         </div>
-        <BookmarkButton
-          kind="topic"
-          topicId={topic.id}
-          title={topic.title}
-          subtitle={topic.short}
-          size="sm"
-        />
+        {topic.comingSoon ? (
+          <button
+            onClick={handleNotify}
+            aria-label={notifyOn ? "Notification on" : "Notify me"}
+            className={cn(
+              "size-8 rounded-lg flex items-center justify-center transition-colors",
+              notifyOn
+                ? "bg-primary/10 text-primary"
+                : "text-muted-foreground hover:bg-muted hover:text-foreground",
+            )}
+          >
+            {notifyOn ? <BellRing className="size-4" /> : <Bell className="size-4" />}
+          </button>
+        ) : (
+          <BookmarkButton
+            kind="topic"
+            topicId={topic.id}
+            title={topic.title}
+            subtitle={topic.short}
+            size="sm"
+          />
+        )}
       </div>
 
       <div className="mt-4 relative">
@@ -53,7 +72,12 @@ export function TopicCard({ topic }: { topic: Topic }) {
         <span className="inline-flex items-center gap-1 text-[11px] text-muted-foreground">
           <Clock className="size-3" /> {topic.estMinutes}m
         </span>
-        <ArrowRight className="size-4 ml-auto text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-foreground" />
+        {!topic.comingSoon && (
+          <ArrowRight className="size-4 ml-auto text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-foreground" />
+        )}
+        {topic.comingSoon && notifyOn && (
+          <span className="ml-auto text-[10px] text-primary font-medium">Notifying ✓</span>
+        )}
       </div>
 
       {!topic.comingSoon && (
@@ -63,10 +87,28 @@ export function TopicCard({ topic }: { topic: Topic }) {
             <span>{pct}%</span>
           </div>
           <div className="h-1.5 rounded-full bg-secondary overflow-hidden">
-            <div className="h-full bg-gradient-primary transition-[width]" style={{ width: `${pct}%` }} />
+            <div className="h-full bg-gradient-primary transition-[width] duration-500" style={{ width: `${pct}%` }} />
           </div>
         </div>
       )}
+    </>
+  );
+
+  if (topic.comingSoon) {
+    return (
+      <div className="group relative block rounded-2xl border border-border bg-card p-5 shadow-card overflow-hidden">
+        {CardInner}
+      </div>
+    );
+  }
+
+  return (
+    <Link
+      to="/cheatsheets/$topicId"
+      params={{ topicId: topic.id }}
+      className="group relative block rounded-2xl border border-border bg-card p-5 shadow-card hover-lift overflow-hidden"
+    >
+      {CardInner}
     </Link>
   );
 }
