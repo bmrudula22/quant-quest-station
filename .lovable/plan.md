@@ -1,101 +1,61 @@
+# Add NumPy + Data Visualization modules
 
-# V2 Plan — Premium Learning Platform Upgrade
+Two new deep modules slotted into the existing topic system. No redesign — reuses `Topic`, `TabContent`, `Section`, `SectionRenderer`, `CodeBlock`, search, bookmarks, progress, XP and quiz infrastructure already in place.
 
-Keep the existing light indigo/violet design system. Add new features as additive layers on top of the current architecture (Zustand + localStorage, TanStack Start routes, existing topic data).
+## Files
 
-## What's new in V2
+**New**
+- `src/data/topics/numpy.ts` — full `Topic` export
+- `src/data/topics/viz.ts` — full `Topic` export (Matplotlib + Seaborn + Plotly + Chart Types + Best Practices as tabs)
 
-### 1. AI Learning Assistant (UI shell, scripted)
-- Floating action button (bottom-right on desktop, above bottom nav on mobile)
-- Slide-in chat panel (`Sheet` from right) with conversation UI
-- Scripted Q&A: keyword-matched responses pulled from a curated `src/data/assistant.ts` knowledge base (covers SQL joins, Python basics, Pandas merges, Excel lookups, quant intro, "how do I use this app", etc.)
-- Falls back to "I don't know that yet — try searching cheat sheets" with a quick link
-- Suggested prompt chips on first open
-- Conversation persisted to localStorage (current session only, clearable)
+**Edited**
+- `src/data/topics.ts` — replace the `numpy` and `viz` stubs with the real imports; drop `comingSoon` for both
+- `src/data/quizzes.ts` — add ~6 questions each for `numpy` and `viz` so the existing quiz route works
+- `src/data/assistant.ts` — add a few keyword entries (numpy, broadcasting, matplotlib, seaborn, chart) so the AI shell answers questions about the new content
 
-### 2. XP & Gamification Layer
-Extend the existing `progress` store:
-- XP awarded for: reading a section (+10), completing a topic (+50), passing a quiz (+5/correct), maintaining streak (+20 daily bonus)
-- Level system (Level = floor(sqrt(XP/100)) + 1)
-- Level-up toast with confetti-style animation
-- XP bar in topbar + on `/progress` page
-- Badges: First Section, 7-Day Streak, Quiz Master (90%+), Topic Champion, Night Owl
-- Badge gallery on `/progress`
+No component, route, theme, or layout changes. New content automatically appears in:
+- Cheatsheets index grid + filters
+- Topic detail page (tabs, interview tab, use cases tab)
+- ⌘K search (indexer reads from `topics`)
+- Bookmarks, progress %, XP, skill radar, mission widget
 
-### 3. Sticky Sidebar Upgrade
-Current sidebar becomes:
-- Sticky on desktop (already is) with collapse toggle persisted
-- Active route indicator with smooth animated pill (layoutId-style via CSS)
-- Mini progress dots per topic in sidebar (% read)
-- "Continue learning" pinned section at bottom
+## NumPy module shape
 
-### 4. Enhanced Search & Filters
-- Global ⌘K palette already exists — add filters: topic, difficulty, content type (concept/code/interview/quiz)
-- New `/cheatsheets` page filters: difficulty chips, "show bookmarked only", sort (recommended / alphabetical / progress)
-- Recent searches saved to localStorage
+Tabs:
+1. **Basics** — what/why NumPy, ndarray, first array (concept + code + callout)
+2. **Array creation** — `np.array / zeros / ones / arange / linspace / random.*` (code blocks, each with output)
+3. **Properties** — `shape, ndim, size, dtype, reshape` (table + code)
+4. **Indexing & slicing** — single, multi-dim, boolean, fancy (4 code sections + tip callout)
+5. **Operations** — arithmetic, broadcasting (with rules table), vectorization vs Python loops (code + timing note)
+6. **Statistics** — mean/median/std/min/max/sum + axis (code + table of functions)
+7. **Matrix ops** — `dot`, `@`, `T`, `matmul` (code + formula)
+8. **Random module** — ints, floats, seed, distributions (code)
+9. **Real-world** — student marks, monthly sales, temperature analysis (3 code sections with narrative)
 
-### 5. Quant Teaser Modules
-Add to `src/data/topics.ts` as `comingSoon: true`:
-- Probability & Statistics for Quants
-- Options & Derivatives
-- Time Series Analysis
-- Python for Quant Finance
-- Portfolio Theory
-Teaser cards link to a "Notify me" toggle (saved locally) and a short preview of what's coming.
+Plus: 6 interview Q&A, 4 use cases.
 
-### 6. Interactive Dashboard Polish
-Home page upgrades:
-- Animated XP/level card replacing static streak card
-- "Today's mission" widget — suggests next section based on progress
-- Activity heatmap (last 30 days from `progress.history`)
-- Skill radar chart (Recharts) — % complete across SQL/Python/Pandas/Excel
-- Recently viewed gets carousel on mobile
+## Data Visualization module shape
 
-### 7. Mobile & Animation Polish
-- Bottom nav: spring animation on tab switch, active tab haptic-style scale
-- Page transitions: fade + slide via `framer-motion`
-- Card hover-lift already present — add tilt on featured cards
-- Skeleton loaders for any async-feeling state
-- Pull-to-refresh feel on mobile home (visual only)
-- Reduce-motion media query respected throughout
+Tabs:
+1. **Matplotlib** — intro + `plot, bar, scatter, hist, pie, subplots` (each: code + when-to-use callout + common-mistake callout + business use case line)
+2. **Seaborn** — `lineplot, barplot, countplot, heatmap, pairplot, boxplot` (each: code + EDA/correlation note)
+3. **Plotly** — interactive scatter, line, simple dashboard pattern (code)
+4. **Chart types** — Bar, Line, Pie, Histogram, Heatmap, Scatter, Box (each as a `concept` section: purpose, best use, mistakes, insight example — rendered with callouts + tables)
+5. **Best practices** — visualization principles (callouts: less ink, label axes, color accessibility, scale honesty)
+6. **Choosing the right chart** — decision table (comparison / distribution / composition / relationship → chart) + mini EDA walkthrough (load → describe → hist → scatter → heatmap)
+7. **Quick revision** — table of chart → one-line purpose + practice exercises as numbered callouts
 
-### 8. UX Speed & Cleanup
-- Lazy-load heavy routes via dynamic imports
-- Memoize topic cards and search index
-- Prefetch on Link hover (TanStack built-in)
-- Replace any remaining hardcoded colors with tokens
+Plus: 6 interview Q&A, 4 use cases.
+
+## Content rules
+
+- All code uses real, runnable snippets with `output` field populated where meaningful (renders in `CodeBlock`).
+- Realistic sample data (student marks `[78, 82, 91, 67, 88]`, monthly sales, temperature arrays).
+- Chart "previews" are described via ASCII / output text in code blocks — no new chart-rendering component (keeps scope to data only, matches current SectionRenderer capabilities).
+- Difficulty: NumPy = `intermediate`, Viz = `beginner`.
+- Icons stay as currently set (`Sigma`, `LineChart`).
 
 ## Out of scope
-- Login/auth (confirmed: local only)
-- Real AI/LLM (confirmed: scripted shell only)
-- Downloads (deferred)
-- Deep quant content (teasers only)
-- Theme change (keeping light indigo/violet — NOT switching to slate-950 dark terminal)
-
-## File changes (high level)
-
-**New:**
-- `src/components/AssistantFAB.tsx`, `src/components/AssistantPanel.tsx`
-- `src/data/assistant.ts` (scripted KB + matcher)
-- `src/components/XPBar.tsx`, `src/components/LevelBadge.tsx`, `src/components/BadgeCard.tsx`
-- `src/components/ActivityHeatmap.tsx`, `src/components/SkillRadar.tsx`
-- `src/components/MissionWidget.tsx`
-- `src/data/badges.ts`
-- `src/lib/xp.ts` (XP math + level helpers)
-
-**Edited:**
-- `src/store/progress.ts` — add XP, history (date map), badges, awardXP()
-- `src/routes/__root.tsx` — mount AssistantFAB
-- `src/routes/index.tsx` — new widgets
-- `src/routes/progress.tsx` — XP, badges, heatmap, radar
-- `src/routes/cheatsheets.index.tsx` — filter bar
-- `src/components/layout/Sidebar.tsx` — progress dots, continue learning
-- `src/components/SearchPalette.tsx` — filter chips
-- `src/data/topics.ts` — quant teaser entries
-
-**Dependencies to add:**
-- `framer-motion` (animations)
-- `recharts` (already in shadcn chart, verify)
-
-## Note on design direction
-You asked for the slate-950 dark terminal aesthetic, but also said "keep current light theme" when I asked. I'm proceeding with the **current light indigo/violet theme**. If you actually want the dark terminal redesign, reply "go dark" before I start and I'll swap the design tokens in `src/styles.css` instead.
+- New components, new routes, theme tweaks
+- Live interactive charts (would require Recharts wiring per section — propose as v3 if wanted)
+- Downloads / PDF export

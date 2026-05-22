@@ -81,6 +81,36 @@ export const assistantKB: AssistantEntry[] = [
       "Quant modules (Probability, Options, Time Series, Portfolio Theory, Python for Quant) are on the V2 roadmap. They appear as teaser cards on the Cheat Sheets page — tap **Notify me** to bookmark them.\n\nFor now, the core analyst stack (SQL, Python, Pandas, Excel) gives you the foundation any quant role expects.",
   },
   {
+    keywords: ["numpy", "ndarray", "np.array", "array"],
+    answer:
+      "NumPy is the foundation under pandas and scikit-learn. Core ideas:\n\n• `np.array([1,2,3])` — fixed-dtype ndarray, ~50× faster than Python lists\n• `.shape / .ndim / .dtype` — describe the array\n• `arr[arr > 0]` — boolean indexing\n• `arr.mean(axis=0)` — aggregate along an axis\n• `a @ b` — matrix multiplication\n\nLearn broadcasting and axis arguments and your pandas code gets dramatically faster.",
+    links: [{ label: "NumPy cheat sheet →", to: "/cheatsheets/numpy" }],
+  },
+  {
+    keywords: ["broadcast", "broadcasting"],
+    answer:
+      "Broadcasting lets NumPy combine arrays of different shapes without writing loops. Rules: compare shapes from the right; dimensions are compatible if equal or one of them is 1; missing leading dims are treated as 1.\n\n```python\nprices = np.array([[10, 20, 30], [40, 50, 60]])  # (2, 3)\ntax    = np.array([1.05, 1.10, 1.20])            # (3,)\nprices * tax  # tax is virtually stretched to (2, 3)\n```",
+    links: [{ label: "NumPy cheat sheet →", to: "/cheatsheets/numpy" }],
+  },
+  {
+    keywords: ["matplotlib", "plt", "plot chart", "pyplot"],
+    answer:
+      "Matplotlib is the foundational plotting library. Convention: `import matplotlib.pyplot as plt`.\n\n```python\nplt.plot(x, y)      # line\nplt.bar(cats, vals) # bar\nplt.scatter(x, y)   # scatter\nplt.hist(values, bins=30)\nfig, axes = plt.subplots(1, 2)  # multi-panel\n```\n\nUse it when you need pixel-level control or static deliverables.",
+    links: [{ label: "Visualization cheat sheet →", to: "/cheatsheets/viz" }],
+  },
+  {
+    keywords: ["seaborn", "sns", "pairplot", "heatmap"],
+    answer:
+      "Seaborn is a high-level wrapper over Matplotlib with statistical defaults and pandas-first API.\n\n```python\nsns.heatmap(df.corr(), annot=True, cmap='coolwarm')\nsns.pairplot(df, hue='species')\nsns.boxplot(data=df, x='day', y='total_bill')\n```\n\nGo-to for fast EDA: `describe()` → `pairplot` → `heatmap(corr)` → `boxplot`.",
+    links: [{ label: "Visualization cheat sheet →", to: "/cheatsheets/viz" }],
+  },
+  {
+    keywords: ["chart", "which chart", "visualization", "viz", "plotly"],
+    answer:
+      "Pick the chart from the question, not the data:\n\n• **Comparison across categories** → bar\n• **Trend over time** → line\n• **Distribution of one variable** → histogram or box\n• **Relationship between two variables** → scatter\n• **Composition (part of whole)** → stacked bar (or pie if ≤ 5)\n• **Correlation across many vars** → heatmap or pair plot\n\nPlotly = interactive dashboards. Matplotlib/Seaborn = static deliverables.",
+    links: [{ label: "Visualization cheat sheet →", to: "/cheatsheets/viz" }],
+  },
+  {
     keywords: ["how", "use", "app", "navigate", "start", "begin"],
     answer:
       "Welcome! Here's the fast tour:\n\n1. **Cheat Sheets** — pick a topic, read sections, mark them done\n2. **Quiz** — 10 MCQs per topic with instant feedback\n3. **Interview** — common Q&As to drill\n4. **⌘K** — global search across everything\n5. **Progress** — XP, streak, badges\n\nProgress is saved locally — no login needed.",

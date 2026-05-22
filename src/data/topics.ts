@@ -3,6 +3,8 @@ import { sqlTopic } from "./topics/sql";
 import { pythonTopic } from "./topics/python";
 import { pandasTopic } from "./topics/pandas";
 import { excelTopic } from "./topics/excel";
+import { numpyTopic } from "./topics/numpy";
+import { vizTopic } from "./topics/viz";
 
 const stub = (
   id: TopicId,
@@ -47,9 +49,9 @@ export const topics: Topic[] = [
   pythonTopic,
   pandasTopic,
   excelTopic,
-  stub("numpy", "NumPy", "Numerical Python", "Arrays, broadcasting and vectorized math.", "Sigma", "intermediate", "from-sky-500 to-blue-600", 45),
+  numpyTopic,
+  vizTopic,
   stub("statistics", "Statistics", "The math of analysis", "Descriptive stats, distributions, hypothesis testing.", "BarChart3", "intermediate", "from-violet-500 to-purple-600", 80),
-  stub("viz", "Data Visualization", "Charts that tell stories", "Matplotlib, Seaborn, Plotly chart types.", "LineChart", "beginner", "from-pink-500 to-rose-500", 60),
   stub("powerbi", "Power BI", "BI dashboards", "Modeling, DAX, visuals and publishing.", "PieChart", "intermediate", "from-yellow-500 to-amber-600", 75),
   stub("cleaning", "Data Cleaning", "Tame messy data", "Nulls, duplicates, types, outliers, regex.", "Brush", "beginner", "from-cyan-500 to-teal-500", 50),
   stub("eda", "EDA", "Exploratory Data Analysis", "Shape, distribution, correlations, business insight.", "Search", "intermediate", "from-indigo-500 to-blue-600", 60),
