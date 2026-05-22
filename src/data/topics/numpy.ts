@@ -346,7 +346,7 @@ export const numpyTopic: Topic = {
           title: "Monthly sales analysis",
           type: "code",
           language: "python",
-          code: `sales = np.array([12000, 15500, 9800, 17200, 21000,\n                  19500, 22300, 25100, 20800, 18900,\n                  23400, 28000])\n\ntotal = sales.sum()                # annual\ngrowth = sales[-1] / sales[0] - 1  # Jan→Dec growth\nbest_month = sales.argmax() + 1    # 1-indexed\nabove_avg = (sales > sales.mean()).sum()\n\nprint(f"Total ${total:,}, growth {growth:.1%}, best=month {best_month}")`,
+          code: `sales = np.array([12000, 15500, 9800, 17200, 21000,\n                  19500, 22300, 25100, 20800, 18900,\n                  23400, 28000])\n\ntotal = sales.sum()                # annual\ngrowth = sales[-1] / sales[0] - 1  # Jan→Dec growth\nbest_month = sales.argmax() + 1    # 1-indexed\nabove_avg = (sales > sales.mean()).sum()\n\nprint(f"Total \${total:,}, growth {growth:.1%}, best=month {best_month}")`,
           output: "Total $233,500, growth 133.3%, best=month 12",
         },
         {
