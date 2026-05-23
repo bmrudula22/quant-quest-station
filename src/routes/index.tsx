@@ -4,7 +4,7 @@ import { TopicCard } from "@/components/TopicCard";
 import { dailyTips, questionsOfTheDay, pickByDay } from "@/data/tips";
 import { useProgress } from "@/store/progress";
 import { useEffect, useState } from "react";
-import { Sparkles, BookOpen, Brain, Bookmark, BarChart3, ArrowRight, Lightbulb, HelpCircle } from "lucide-react";
+import { Sparkles, BookOpen, Brain, Bookmark, BarChart3, ArrowRight, Lightbulb, HelpCircle, MessageSquare } from "lucide-react";
 import { useBookmarks } from "@/store/bookmarks";
 import { getTopic } from "@/data/topics";
 import { XPBar } from "@/components/XPBar";
@@ -163,6 +163,27 @@ function Home() {
           <QuickLink to="/favorites" icon={Bookmark} label="Favorites" desc="Your bookmarked items" />
           <QuickLink to="/progress" icon={BarChart3} label="Progress" desc="XP, streak, badges" />
         </div>
+      </section>
+
+      {/* Feedback teaser */}
+      <section>
+        <Link
+          to="/feedback"
+          className="group block rounded-2xl border border-border bg-card p-5 lg:p-6 shadow-card hover-lift"
+        >
+          <div className="flex items-start gap-4">
+            <div className="size-11 rounded-xl bg-gradient-primary text-primary-foreground flex items-center justify-center shadow-elegant shrink-0">
+              <MessageSquare className="size-5" />
+            </div>
+            <div className="flex-1 min-w-0">
+              <h3 className="text-base font-semibold">Help shape what we build next</h3>
+              <p className="text-sm text-muted-foreground mt-1">
+                Share a suggestion, report a bug, give learning feedback, or request a new topic.
+              </p>
+            </div>
+            <ArrowRight className="size-5 text-muted-foreground transition-transform group-hover:translate-x-0.5 self-center" />
+          </div>
+        </Link>
       </section>
     </div>
   );
