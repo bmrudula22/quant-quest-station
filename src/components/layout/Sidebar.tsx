@@ -1,5 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Home, BookOpen, Brain, Bookmark, BarChart3, MessagesSquare, Sparkles, ChevronRight } from "lucide-react";
+import { Home, BookOpen, Brain, Bookmark, BarChart3, MessagesSquare, Sparkles, ChevronRight, MessageSquare } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useProgress } from "@/store/progress";
 import { getTopic, topics } from "@/data/topics";
@@ -12,6 +12,7 @@ const items = [
   { to: "/interview", label: "Interview", icon: MessagesSquare },
   { to: "/favorites", label: "Favorites", icon: Bookmark },
   { to: "/progress", label: "Progress", icon: BarChart3 },
+  { to: "/feedback", label: "Feedback", icon: MessageSquare },
 ] as const;
 
 export function Sidebar() {
