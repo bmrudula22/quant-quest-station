@@ -34,6 +34,7 @@ function Home() {
   const streak = useProgress((s) => s.streak.count);
 
   const [showAnswer, setShowAnswer] = useState(false);
+  const [markedKnown, setMarkedKnown] = useState(false);
 
   useEffect(() => {
     useProgress.getState().pingStreak();
