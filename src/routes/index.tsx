@@ -103,12 +103,37 @@ function Home() {
           <p className="mt-2 text-base leading-relaxed">{tip}</p>
         </div>
         <div className="rounded-2xl border border-border bg-card p-5 shadow-card">
-          <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground uppercase tracking-wider">
-            <HelpCircle className="size-4 text-primary" /> Question of the day
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground uppercase tracking-wider">
+              <HelpCircle className="size-4 text-primary" /> Question of the day
+            </div>
+            <span className={
+              "text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border " +
+              (qotd.difficulty === "Beginner"
+                ? "bg-success/30 text-success border-success/50"
+                : qotd.difficulty === "Intermediate"
+                ? "bg-warning/30 text-warning border-warning/50"
+                : "bg-destructive/30 text-destructive border-destructive/50")
+            }>
+              {qotd.difficulty}
+            </span>
           </div>
           <p className="mt-2 text-base font-medium">{qotd.q}</p>
           {showAnswer ? (
-            <p className="mt-2 text-sm text-muted-foreground leading-relaxed animate-fade-in">{qotd.a}</p>
+            <div className="mt-2 animate-fade-in">
+              <p className="text-sm text-muted-foreground leading-relaxed">{qotd.a}</p>
+              <button
+                onClick={() => {
+                  if (markedKnown) return;
+                  useProgress.getState().awardXp(XP_MARK_KNOWN, "mark-known");
+                  setMarkedKnown(true);
+                }}
+                disabled={markedKnown}
+                className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold px-3 py-1.5 rounded-lg bg-primary text-primary-foreground hover:bg-primary/90 disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
+              >
+                {markedKnown ? "Marked ✓" : "Mark as known (+10 XP)"}
+              </button>
+            </div>
           ) : (
             <button
               onClick={() => setShowAnswer(true)}
