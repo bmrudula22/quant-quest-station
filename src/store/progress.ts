@@ -1,6 +1,22 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import { levelFromXp, XP_DAILY_STREAK_BONUS, XP_PER_QUIZ_CORRECT, XP_PER_SECTION } from "@/lib/xp";
+import { toast } from "sonner";
+import { levelFromXp, XP_DAILY_STREAK_BONUS, XP_PER_SECTION } from "@/lib/xp";
+
+const REASON_LABELS: Record<string, string> = {
+  section: "Section read",
+  quiz: "Correct answer",
+  "quiz-retry": "Got it on retry",
+  streak: "Daily login streak",
+  "mark-known": "Marked as known",
+  topic: "Topic complete",
+};
+
+function xpToast(amount: number, reason?: string) {
+  if (typeof window === "undefined" || amount <= 0) return;
+  const label = (reason && REASON_LABELS[reason]) || "XP earned";
+  toast.success(`+${amount} XP`, { description: label, duration: 2200 });
+}
 
 export interface QuizScore {
   topicId: string;
@@ -69,7 +85,10 @@ export const useProgress = create<ProgressState>()(
         const key = `${t}:${s}`;
         if (get().read[key]) return;
         const read = { ...get().read, [key]: true as const };
-        const history = recordDay(get().history, XP_PER_SECTION, 1);
+        // bump section count for today; xp/history bump is handled inside awardXp
+        const today = todayKey();
+        const prev = get().history[today] ?? { xp: 0, sections: 0 };
+        const history = { ...get().history, [today]: { ...prev, sections: prev.sections + 1 } };
         set({ read, history });
         get().awardXp(XP_PER_SECTION, "section");
       },
@@ -95,10 +114,7 @@ export const useProgress = create<ProgressState>()(
       },
       saveQuiz: (s) => {
         set({ scores: [s, ...get().scores].slice(0, 50) });
-        const earned = s.score * XP_PER_QUIZ_CORRECT;
-        const history = recordDay(get().history, earned, 0);
-        set({ history });
-        get().awardXp(earned, "quiz");
+        // XP is awarded per-question in the quiz UI to support first-try vs retry rewards.
       },
       toggleNotify: (topicId) => {
         const has = get().notifyTopics.includes(topicId);
@@ -108,11 +124,13 @@ export const useProgress = create<ProgressState>()(
             : [...get().notifyTopics, topicId],
         });
       },
-      awardXp: (amount) => {
+      awardXp: (amount, reason) => {
         const prevLevel = get().level;
         const xp = get().xp + amount;
         const level = levelFromXp(xp);
-        set({ xp, level });
+        const history = recordDay(get().history, amount, 0);
+        set({ xp, level, history });
+        xpToast(amount, reason);
         return { leveledUp: level > prevLevel, level };
       },
       reset: () =>

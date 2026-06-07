@@ -11,22 +11,28 @@ export const dailyTips: string[] = [
   "When numbers don't add up, check for NULLs and trailing whitespace.",
 ];
 
-export const questionsOfTheDay = [
+export type Difficulty = "Beginner" | "Intermediate" | "Advanced";
+
+export const questionsOfTheDay: { q: string; a: string; difficulty: Difficulty }[] = [
   {
     q: "What's the difference between WHERE and HAVING?",
     a: "WHERE filters rows before aggregation; HAVING filters groups after aggregation. Aggregate functions can only appear in HAVING.",
+    difficulty: "Beginner",
   },
   {
     q: "When should you use a LEFT JOIN instead of INNER JOIN?",
     a: "When you need every row from the left table even if there's no match on the right — e.g. all customers including those with zero orders.",
+    difficulty: "Intermediate",
   },
   {
     q: "Why is XLOOKUP preferred over VLOOKUP?",
     a: "It supports lookups in any direction, returns ranges, exact match is the default, and it has a built-in 'if not found' argument.",
+    difficulty: "Beginner",
   },
   {
     q: "What does df.groupby().agg() return?",
     a: "A DataFrame indexed by the groupby keys with aggregated values per group.",
+    difficulty: "Intermediate",
   },
 ];
 
