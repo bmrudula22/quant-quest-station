@@ -111,10 +111,7 @@ export const useProgress = create<ProgressState>()(
       },
       saveQuiz: (s) => {
         set({ scores: [s, ...get().scores].slice(0, 50) });
-        const earned = s.score * XP_PER_QUIZ_CORRECT;
-        const history = recordDay(get().history, earned, 0);
-        set({ history });
-        get().awardXp(earned, "quiz");
+        // XP is awarded per-question in the quiz UI to support first-try vs retry rewards.
       },
       toggleNotify: (topicId) => {
         const has = get().notifyTopics.includes(topicId);
