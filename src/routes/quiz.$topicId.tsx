@@ -33,23 +33,39 @@ function QuizSession() {
 
   const [idx, setIdx] = useState(0);
   const [selected, setSelected] = useState<number | null>(null);
+  const [attempts, setAttempts] = useState(0);
+  const [locked, setLocked] = useState(false);
   const [score, setScore] = useState(0);
   const [done, setDone] = useState(false);
 
   const saveQuiz = useProgress((s) => s.saveQuiz);
+  const awardXp = useProgress((s) => s.awardXp);
 
   const q = questions[idx];
 
   const choose = (i: number) => {
-    if (selected !== null) return;
+    if (locked) return;
     setSelected(i);
-    if (i === q.correct) setScore((s) => s + 1);
+    if (i === q.correct) {
+      setLocked(true);
+      if (attempts === 0) {
+        setScore((s) => s + 1);
+        awardXp(XP_PER_QUIZ_CORRECT, "quiz");
+      } else {
+        awardXp(XP_PER_QUIZ_RETRY_CORRECT, "quiz-retry");
+      }
+    } else {
+      // wrong: allow one retry
+      setAttempts((a) => a + 1);
+    }
   };
 
   const next = () => {
     if (idx + 1 < questions.length) {
       setIdx(idx + 1);
       setSelected(null);
+      setAttempts(0);
+      setLocked(false);
     } else {
       setDone(true);
       saveQuiz({ topicId, score, total: questions.length, at: Date.now() });
@@ -59,6 +75,8 @@ function QuizSession() {
   const restart = () => {
     setIdx(0);
     setSelected(null);
+    setAttempts(0);
+    setLocked(false);
     setScore(0);
     setDone(false);
   };
