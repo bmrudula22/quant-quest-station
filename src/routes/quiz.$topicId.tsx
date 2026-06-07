@@ -5,6 +5,7 @@ import { useState } from "react";
 import { Check, X, ArrowLeft, RotateCcw } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useProgress } from "@/store/progress";
+import { XP_PER_QUIZ_CORRECT, XP_PER_QUIZ_RETRY_CORRECT } from "@/lib/xp";
 
 export const Route = createFileRoute("/quiz/$topicId")({
   loader: ({ params }) => {
