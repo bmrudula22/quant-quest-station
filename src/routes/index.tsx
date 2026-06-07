@@ -60,7 +60,7 @@ function Home() {
           <div className="mt-6 flex flex-wrap gap-3">
             <Link
               to="/cheatsheets"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white text-foreground font-medium shadow-md hover:shadow-lg transition-shadow"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white text-[#4C1D95] font-bold border-2 border-[#4C1D95] shadow-md hover:shadow-lg transition-shadow"
             >
               Browse cheat sheets <ArrowRight className="size-4" />
             </Link>

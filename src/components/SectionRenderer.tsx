@@ -6,9 +6,9 @@ import { Check, Info, Lightbulb, AlertTriangle } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const calloutStyle = {
-  tip: { bg: "bg-success/10 border-success/30 text-success-foreground", Icon: Lightbulb, color: "text-success" },
-  info: { bg: "bg-primary/10 border-primary/30", Icon: Info, color: "text-primary" },
-  warn: { bg: "bg-warning/10 border-warning/30", Icon: AlertTriangle, color: "text-warning" },
+  tip: { bg: "bg-success/10 border-success/30 dark:text-white", Icon: Lightbulb, color: "text-success" },
+  info: { bg: "bg-primary/10 border-primary/30 dark:text-white", Icon: Info, color: "text-primary" },
+  warn: { bg: "bg-warning/10 border-warning/30 dark:text-white", Icon: AlertTriangle, color: "text-warning" },
 };
 
 export function SectionRenderer({ topicId, section }: { topicId: string; section: Section }) {
