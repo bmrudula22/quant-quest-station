@@ -51,11 +51,12 @@ function Home() {
             <Sparkles className="size-3.5" /> Pocket-sized data analyst playbook
           </div>
           <h1 className="mt-4 text-3xl lg:text-5xl font-bold leading-tight">
-            Master the data analyst toolkit, one cheat sheet at a time.
+            Your placement prep partner for data analyst roles.
           </h1>
           <p className="mt-3 text-base lg:text-lg text-primary-foreground/85">
-            SQL, Python, Pandas, Excel — plus interview questions, quizzes and progress tracking.
-            Built for beginners, students and interview prep.
+            Free, fast and focused. SQL, Python, Pandas, Excel —
+            cheat sheets, quizzes and interview prep built to help
+            you crack your campus placement.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link
