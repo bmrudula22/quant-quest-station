@@ -49,7 +49,7 @@ export function MissionWidget() {
           <div className="text-base font-semibold mt-0.5 group-hover:text-primary transition-colors">
             {mission.sectionTitle}
           </div>
-          <div className="mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-primary">
+          <div className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-[#7C3AED]">
             Start now <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
           </div>
         </Link>

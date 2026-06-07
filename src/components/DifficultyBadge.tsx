@@ -2,9 +2,9 @@ import { cn } from "@/lib/utils";
 import type { Difficulty } from "@/lib/types";
 
 const styles: Record<Difficulty, string> = {
-  beginner: "bg-difficulty-beginner/15 text-difficulty-beginner border-difficulty-beginner/30",
-  intermediate: "bg-difficulty-intermediate/15 text-difficulty-intermediate border-difficulty-intermediate/30",
-  advanced: "bg-difficulty-advanced/15 text-difficulty-advanced border-difficulty-advanced/30",
+  beginner: "bg-difficulty-beginner/30 text-difficulty-beginner border-difficulty-beginner/50 font-bold",
+  intermediate: "bg-difficulty-intermediate/30 text-difficulty-intermediate border-difficulty-intermediate/50 font-bold",
+  advanced: "bg-difficulty-advanced/30 text-difficulty-advanced border-difficulty-advanced/50 font-bold",
 };
 
 export function DifficultyBadge({ level, className }: { level: Difficulty; className?: string }) {
