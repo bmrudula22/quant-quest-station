@@ -55,8 +55,9 @@ function QuizSession() {
         awardXp(XP_PER_QUIZ_RETRY_CORRECT, "quiz-retry");
       }
     } else {
-      // wrong: allow one retry
-      setAttempts((a) => a + 1);
+      const nextAttempts = attempts + 1;
+      setAttempts(nextAttempts);
+      if (nextAttempts >= 2) setLocked(true);
     }
   };
 
