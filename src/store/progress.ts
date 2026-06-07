@@ -1,6 +1,22 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import { levelFromXp, XP_DAILY_STREAK_BONUS, XP_PER_QUIZ_CORRECT, XP_PER_SECTION } from "@/lib/xp";
+import { toast } from "sonner";
+import { levelFromXp, XP_DAILY_STREAK_BONUS, XP_PER_SECTION } from "@/lib/xp";
+
+const REASON_LABELS: Record<string, string> = {
+  section: "Section read",
+  quiz: "Correct answer",
+  "quiz-retry": "Got it on retry",
+  streak: "Daily login streak",
+  "mark-known": "Marked as known",
+  topic: "Topic complete",
+};
+
+function xpToast(amount: number, reason?: string) {
+  if (typeof window === "undefined" || amount <= 0) return;
+  const label = (reason && REASON_LABELS[reason]) || "XP earned";
+  toast.success(`+${amount} XP`, { description: label, duration: 2200 });
+}
 
 export interface QuizScore {
   topicId: string;
