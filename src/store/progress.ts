@@ -85,7 +85,10 @@ export const useProgress = create<ProgressState>()(
         const key = `${t}:${s}`;
         if (get().read[key]) return;
         const read = { ...get().read, [key]: true as const };
-        const history = recordDay(get().history, XP_PER_SECTION, 1);
+        // bump section count for today; xp/history bump is handled inside awardXp
+        const today = todayKey();
+        const prev = get().history[today] ?? { xp: 0, sections: 0 };
+        const history = { ...get().history, [today]: { ...prev, sections: prev.sections + 1 } };
         set({ read, history });
         get().awardXp(XP_PER_SECTION, "section");
       },
