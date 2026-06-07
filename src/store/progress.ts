@@ -121,11 +121,13 @@ export const useProgress = create<ProgressState>()(
             : [...get().notifyTopics, topicId],
         });
       },
-      awardXp: (amount) => {
+      awardXp: (amount, reason) => {
         const prevLevel = get().level;
         const xp = get().xp + amount;
         const level = levelFromXp(xp);
-        set({ xp, level });
+        const history = recordDay(get().history, amount, 0);
+        set({ xp, level, history });
+        xpToast(amount, reason);
         return { leveledUp: level > prevLevel, level };
       },
       reset: () =>
