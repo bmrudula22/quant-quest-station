@@ -39,7 +39,6 @@ function Home() {
   }, []);
 
   const featured = topics.filter((t) => !t.comingSoon);
-  const otherSoon = topics.filter((t) => t.comingSoon);
 
   return (
     <div className="px-4 lg:px-8 py-6 lg:py-8 max-w-7xl mx-auto space-y-8 animate-fade-in">
@@ -144,15 +143,6 @@ function Home() {
       </section>
 
 
-      {/* Other coming soon */}
-      <section>
-        <SectionHeader title="Also in the pipeline" />
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 mt-4">
-          {otherSoon.map((t) => (
-            <TopicCard key={t.id} topic={t} />
-          ))}
-        </div>
-      </section>
 
       {/* Quick access */}
       <section>
