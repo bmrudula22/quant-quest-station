@@ -10,6 +10,7 @@ import { getTopic } from "@/data/topics";
 import { XPBar } from "@/components/XPBar";
 import { MissionWidget } from "@/components/MissionWidget";
 import { ActivityHeatmap } from "@/components/ActivityHeatmap";
+import { XP_MARK_KNOWN } from "@/lib/xp";
 
 export const Route = createFileRoute("/")({
   head: () => ({
