@@ -2,7 +2,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { Home, BookOpen, Brain, Bookmark, BarChart3, MessagesSquare, Sparkles, ChevronRight, MessageSquare } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useProgress } from "@/store/progress";
-import { getTopic, topics } from "@/data/topics";
+import { getTopic } from "@/data/topics";
 import { XPBar } from "@/components/XPBar";
 
 const items = [
