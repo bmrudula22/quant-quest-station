@@ -2,7 +2,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { Home, BookOpen, Brain, Bookmark, BarChart3, MessagesSquare, Sparkles, ChevronRight, MessageSquare } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useProgress } from "@/store/progress";
-import { getTopic, topics } from "@/data/topics";
+import { getTopic } from "@/data/topics";
 import { XPBar } from "@/components/XPBar";
 
 const items = [
@@ -17,10 +17,8 @@ const items = [
 
 export function Sidebar() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const read = useProgress((s) => s.read);
   const recent = useProgress((s) => s.recent);
 
-  const coreTopics = topics.filter((t) => !t.comingSoon).slice(0, 4);
   const continueTopic = recent[0] ? getTopic(recent[0].topicId) : null;
 
   return (
@@ -68,34 +66,6 @@ export function Sidebar() {
           })}
         </ul>
 
-        <div className="text-[11px] uppercase tracking-wider text-muted-foreground px-3 mt-6 mb-2">
-          Topics
-        </div>
-        <ul className="space-y-1">
-          {coreTopics.map((t) => {
-            const total = t.tabs.reduce((n, tab) => n + tab.sections.length, 0);
-            const done = Object.keys(read).filter((k) => k.startsWith(t.id + ":")).length;
-            const pct = total ? Math.round((done / total) * 100) : 0;
-            return (
-              <li key={t.id}>
-                <Link
-                  to="/cheatsheets/$topicId"
-                  params={{ topicId: t.id }}
-                  className="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-sidebar-foreground hover:bg-sidebar-accent/60 transition-colors group"
-                >
-                  <span
-                    className={cn(
-                      "size-2 rounded-full transition-colors",
-                      pct === 100 ? "bg-success" : pct > 0 ? "bg-primary" : "bg-muted-foreground/30",
-                    )}
-                  />
-                  <span className="flex-1 truncate">{t.title}</span>
-                  <span className="text-[10px] text-muted-foreground tabular-nums">{pct}%</span>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
       </nav>
 
       {continueTopic && (
