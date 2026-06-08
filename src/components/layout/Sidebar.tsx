@@ -17,10 +17,8 @@ const items = [
 
 export function Sidebar() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const read = useProgress((s) => s.read);
   const recent = useProgress((s) => s.recent);
 
-  const coreTopics = topics.filter((t) => !t.comingSoon).slice(0, 4);
   const continueTopic = recent[0] ? getTopic(recent[0].topicId) : null;
 
   return (
