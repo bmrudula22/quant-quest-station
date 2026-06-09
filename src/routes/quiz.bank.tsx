@@ -1,8 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
-import { ArrowLeft, Check, Eye, Filter, Sparkles } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { ArrowLeft, Check, Eye, Filter, Shuffle, Sparkles, Timer, Play, Pause, RotateCcw } from "lucide-react";
 import { cn } from "@/lib/utils";
 import bank from "@/data/quizBank.json";
+
 import { useProgress } from "@/store/progress";
 import { XP_PER_QUIZ_CORRECT } from "@/lib/xp";
 
