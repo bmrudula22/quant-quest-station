@@ -2,9 +2,11 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { quizzes } from "@/data/quizzes";
 import { getTopic } from "@/data/topics";
 import * as Icons from "lucide-react";
-import { Brain, ArrowRight } from "lucide-react";
+import { Brain, ArrowRight, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useProgress } from "@/store/progress";
+import bank from "@/data/quizBank.json";
+
 
 export const Route = createFileRoute("/quiz/")({
   head: () => ({
