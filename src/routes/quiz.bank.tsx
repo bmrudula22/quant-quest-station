@@ -294,5 +294,3 @@ function QuestionCard({ q, timerSeconds }: { q: BankQ; timerSeconds: number }) {
     </div>
   );
 }
-
-}
