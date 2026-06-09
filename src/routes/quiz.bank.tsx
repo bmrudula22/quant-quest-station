@@ -53,8 +53,10 @@ export const Route = createFileRoute("/quiz/bank")({
 function BankPage() {
   const [topic, setTopic] = useState<"All" | Topic>("All");
   const [difficulty, setDifficulty] = useState<"All" | Difficulty>("All");
+  const [shuffleSeed, setShuffleSeed] = useState(0);
+  const [secondsPerQ, setSecondsPerQ] = useState(0);
 
-  const filtered = useMemo(
+  const base = useMemo(
     () =>
       QUESTIONS.filter(
         (q) => (topic === "All" || q.topic === topic) && (difficulty === "All" || q.difficulty === difficulty),
@@ -62,11 +64,25 @@ function BankPage() {
     [topic, difficulty],
   );
 
+  const filtered = useMemo(() => {
+    if (shuffleSeed === 0) return base;
+    const arr = [...base];
+    let s = shuffleSeed;
+    for (let i = arr.length - 1; i > 0; i--) {
+      s = (s * 9301 + 49297) % 233280;
+      const j = Math.floor((s / 233280) * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }, [base, shuffleSeed]);
+
   const counts = useMemo(() => {
     const c: Record<string, number> = { All: QUESTIONS.length };
     for (const q of QUESTIONS) c[q.topic] = (c[q.topic] ?? 0) + 1;
     return c;
   }, []);
+
+  const timerOptions = [0, 15, 30, 60];
 
   return (
     <div className="px-4 lg:px-8 py-6 lg:py-8 max-w-3xl mx-auto">
@@ -84,7 +100,7 @@ function BankPage() {
         </p>
       </div>
 
-      <div className="space-y-3 mb-6">
+      <div className="space-y-3 mb-4">
         <FilterRow
           label="Topic"
           value={topic}
@@ -100,15 +116,54 @@ function BankPage() {
           onChange={(v) => setDifficulty(v as "All" | Difficulty)}
           styleMap={diffStyles}
         />
+        <div>
+          <div className="text-xs uppercase tracking-wider text-muted-foreground mb-1.5">Timer per question</div>
+          <div className="flex flex-wrap gap-2">
+            {timerOptions.map((sec) => {
+              const active = secondsPerQ === sec;
+              return (
+                <button
+                  key={sec}
+                  onClick={() => setSecondsPerQ(sec)}
+                  className={cn(
+                    "px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors inline-flex items-center gap-1.5",
+                    active
+                      ? "bg-primary text-primary-foreground border-primary"
+                      : "border-border bg-card text-muted-foreground hover:text-foreground hover:border-primary/40",
+                  )}
+                >
+                  <Timer className="size-3.5" />
+                  {sec === 0 ? "Off" : `${sec}s`}
+                </button>
+              );
+            })}
+          </div>
+        </div>
       </div>
 
-      <div className="flex items-center gap-2 text-xs text-muted-foreground mb-3">
-        <Filter className="size-3.5" /> {filtered.length} question{filtered.length === 1 ? "" : "s"}
+      <div className="flex items-center gap-3 mb-3">
+        <div className="flex items-center gap-2 text-xs text-muted-foreground">
+          <Filter className="size-3.5" /> {filtered.length} question{filtered.length === 1 ? "" : "s"}
+        </div>
+        <button
+          onClick={() => setShuffleSeed(Date.now() % 100000 || 1)}
+          className="ml-auto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border border-primary/40 text-primary hover:bg-primary/10 transition-colors"
+        >
+          <Shuffle className="size-3.5" /> Shuffle
+        </button>
+        {shuffleSeed !== 0 && (
+          <button
+            onClick={() => setShuffleSeed(0)}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border border-border text-muted-foreground hover:text-foreground transition-colors"
+          >
+            <RotateCcw className="size-3.5" /> Reset order
+          </button>
+        )}
       </div>
 
       <div className="space-y-3">
         {filtered.map((q) => (
-          <QuestionCard key={q.id} q={q} />
+          <QuestionCard key={`${shuffleSeed}-${q.id}`} q={q} timerSeconds={secondsPerQ} />
         ))}
         {filtered.length === 0 && (
           <div className="text-center text-sm text-muted-foreground py-10">No questions match these filters.</div>
@@ -117,6 +172,7 @@ function BankPage() {
     </div>
   );
 }
+
 
 function FilterRow({
   label,
