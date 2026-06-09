@@ -1,8 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
-import { ArrowLeft, Check, Eye, Filter, Sparkles } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { ArrowLeft, Check, Eye, Filter, Shuffle, Sparkles, Timer, Play, Pause, RotateCcw } from "lucide-react";
 import { cn } from "@/lib/utils";
 import bank from "@/data/quizBank.json";
+
 import { useProgress } from "@/store/progress";
 import { XP_PER_QUIZ_CORRECT } from "@/lib/xp";
 
@@ -52,8 +53,10 @@ export const Route = createFileRoute("/quiz/bank")({
 function BankPage() {
   const [topic, setTopic] = useState<"All" | Topic>("All");
   const [difficulty, setDifficulty] = useState<"All" | Difficulty>("All");
+  const [shuffleSeed, setShuffleSeed] = useState(0);
+  const [secondsPerQ, setSecondsPerQ] = useState(0);
 
-  const filtered = useMemo(
+  const base = useMemo(
     () =>
       QUESTIONS.filter(
         (q) => (topic === "All" || q.topic === topic) && (difficulty === "All" || q.difficulty === difficulty),
@@ -61,11 +64,25 @@ function BankPage() {
     [topic, difficulty],
   );
 
+  const filtered = useMemo(() => {
+    if (shuffleSeed === 0) return base;
+    const arr = [...base];
+    let s = shuffleSeed;
+    for (let i = arr.length - 1; i > 0; i--) {
+      s = (s * 9301 + 49297) % 233280;
+      const j = Math.floor((s / 233280) * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }, [base, shuffleSeed]);
+
   const counts = useMemo(() => {
     const c: Record<string, number> = { All: QUESTIONS.length };
     for (const q of QUESTIONS) c[q.topic] = (c[q.topic] ?? 0) + 1;
     return c;
   }, []);
+
+  const timerOptions = [0, 15, 30, 60];
 
   return (
     <div className="px-4 lg:px-8 py-6 lg:py-8 max-w-3xl mx-auto">
@@ -83,7 +100,7 @@ function BankPage() {
         </p>
       </div>
 
-      <div className="space-y-3 mb-6">
+      <div className="space-y-3 mb-4">
         <FilterRow
           label="Topic"
           value={topic}
@@ -99,15 +116,54 @@ function BankPage() {
           onChange={(v) => setDifficulty(v as "All" | Difficulty)}
           styleMap={diffStyles}
         />
+        <div>
+          <div className="text-xs uppercase tracking-wider text-muted-foreground mb-1.5">Timer per question</div>
+          <div className="flex flex-wrap gap-2">
+            {timerOptions.map((sec) => {
+              const active = secondsPerQ === sec;
+              return (
+                <button
+                  key={sec}
+                  onClick={() => setSecondsPerQ(sec)}
+                  className={cn(
+                    "px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors inline-flex items-center gap-1.5",
+                    active
+                      ? "bg-primary text-primary-foreground border-primary"
+                      : "border-border bg-card text-muted-foreground hover:text-foreground hover:border-primary/40",
+                  )}
+                >
+                  <Timer className="size-3.5" />
+                  {sec === 0 ? "Off" : `${sec}s`}
+                </button>
+              );
+            })}
+          </div>
+        </div>
       </div>
 
-      <div className="flex items-center gap-2 text-xs text-muted-foreground mb-3">
-        <Filter className="size-3.5" /> {filtered.length} question{filtered.length === 1 ? "" : "s"}
+      <div className="flex items-center gap-3 mb-3">
+        <div className="flex items-center gap-2 text-xs text-muted-foreground">
+          <Filter className="size-3.5" /> {filtered.length} question{filtered.length === 1 ? "" : "s"}
+        </div>
+        <button
+          onClick={() => setShuffleSeed(Date.now() % 100000 || 1)}
+          className="ml-auto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border border-primary/40 text-primary hover:bg-primary/10 transition-colors"
+        >
+          <Shuffle className="size-3.5" /> Shuffle
+        </button>
+        {shuffleSeed !== 0 && (
+          <button
+            onClick={() => setShuffleSeed(0)}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border border-border text-muted-foreground hover:text-foreground transition-colors"
+          >
+            <RotateCcw className="size-3.5" /> Reset order
+          </button>
+        )}
       </div>
 
       <div className="space-y-3">
         {filtered.map((q) => (
-          <QuestionCard key={q.id} q={q} />
+          <QuestionCard key={`${shuffleSeed}-${q.id}`} q={q} timerSeconds={secondsPerQ} />
         ))}
         {filtered.length === 0 && (
           <div className="text-center text-sm text-muted-foreground py-10">No questions match these filters.</div>
@@ -116,6 +172,7 @@ function BankPage() {
     </div>
   );
 }
+
 
 function FilterRow({
   label,
@@ -159,19 +216,42 @@ function FilterRow({
   );
 }
 
-function QuestionCard({ q }: { q: BankQ }) {
+function QuestionCard({ q, timerSeconds }: { q: BankQ; timerSeconds: number }) {
   const [revealed, setRevealed] = useState(false);
   const [picked, setPicked] = useState<"A" | "B" | "C" | "D" | null>(null);
+  const [timeLeft, setTimeLeft] = useState(timerSeconds);
+  const [running, setRunning] = useState(false);
   const awardXp = useProgress((s) => s.awardXp);
+
+  useEffect(() => {
+    setTimeLeft(timerSeconds);
+    setRunning(false);
+    setRevealed(false);
+    setPicked(null);
+  }, [timerSeconds, q.id]);
+
+  useEffect(() => {
+    if (!running || revealed || timerSeconds === 0) return;
+    if (timeLeft <= 0) {
+      setRevealed(true);
+      setRunning(false);
+      return;
+    }
+    const t = setTimeout(() => setTimeLeft((s) => s - 1), 1000);
+    return () => clearTimeout(t);
+  }, [running, timeLeft, revealed, timerSeconds]);
 
   const onPick = (key: "A" | "B" | "C" | "D") => {
     if (revealed) return;
     setPicked(key);
     setRevealed(true);
+    setRunning(false);
     if (key === q.correct_answer) {
       awardXp(XP_PER_QUIZ_CORRECT, `bank-${q.id}`);
     }
   };
+
+  const pct = timerSeconds > 0 ? Math.max(0, (timeLeft / timerSeconds) * 100) : 0;
 
   return (
     <div className="rounded-2xl border border-border bg-card shadow-card p-5 animate-fade-in">
@@ -184,6 +264,31 @@ function QuestionCard({ q }: { q: BankQ }) {
         </span>
         <span className="text-xs text-muted-foreground ml-auto">#{q.id}</span>
       </div>
+
+      {timerSeconds > 0 && (
+        <div className="mb-3">
+          <div className="flex items-center gap-2 mb-1.5">
+            <Timer className={cn("size-3.5", timeLeft <= 5 && running ? "text-destructive" : "text-muted-foreground")} />
+            <span className={cn("text-xs font-mono font-semibold", timeLeft <= 5 && running ? "text-destructive" : "text-muted-foreground")}>
+              {timeLeft}s
+            </span>
+            {!revealed && (
+              <button
+                onClick={() => setRunning((r) => !r)}
+                className="ml-auto inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline"
+              >
+                {running ? <><Pause className="size-3" /> Pause</> : <><Play className="size-3" /> {timeLeft === timerSeconds ? "Start" : "Resume"}</>}
+              </button>
+            )}
+          </div>
+          <div className="h-1 rounded-full bg-secondary overflow-hidden">
+            <div
+              className={cn("h-full transition-[width] duration-1000 linear", timeLeft <= 5 ? "bg-destructive" : "bg-primary")}
+              style={{ width: `${pct}%` }}
+            />
+          </div>
+        </div>
+      )}
 
       <h2 className="text-base font-semibold leading-snug">{q.question}</h2>
 
@@ -234,12 +339,12 @@ function QuestionCard({ q }: { q: BankQ }) {
       )}
 
       {revealed && (
-        <div className="mt-4 p-4 rounded-xl bg-secondary/60 border border-border animate-fade-in">
-          <div className="text-xs uppercase tracking-wider text-muted-foreground mb-1">
-            Correct answer: <span className="text-success font-bold">{q.correct_answer}</span>
+        <div className="mt-4 p-4 rounded-xl bg-background border-2 border-primary/40 animate-fade-in">
+          <div className="text-xs uppercase tracking-wider text-muted-foreground mb-1 font-bold">
+            Correct answer: <span className="text-success font-bold text-sm">{q.correct_answer}</span>
           </div>
-          <div className="text-xs uppercase tracking-wider text-muted-foreground mt-2 mb-1">Explanation</div>
-          <p className="text-sm leading-relaxed text-white">{q.explanation}</p>
+          <div className="text-xs uppercase tracking-wider text-primary mt-3 mb-1.5 font-bold">Explanation</div>
+          <p className="text-sm leading-relaxed text-foreground font-medium">{q.explanation}</p>
         </div>
       )}
     </div>
