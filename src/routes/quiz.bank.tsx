@@ -1,0 +1,247 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useMemo, useState } from "react";
+import { ArrowLeft, Check, Eye, Filter, Sparkles } from "lucide-react";
+import { cn } from "@/lib/utils";
+import bank from "@/data/quizBank.json";
+import { useProgress } from "@/store/progress";
+import { XP_PER_QUIZ_CORRECT } from "@/lib/xp";
+
+type Topic = "SQL" | "Python" | "Pandas" | "Excel";
+type Difficulty = "Beginner" | "Intermediate" | "Advanced";
+
+interface BankQ {
+  id: number;
+  topic: Topic;
+  difficulty: Difficulty;
+  question: string;
+  options: Record<"A" | "B" | "C" | "D", string>;
+  correct_answer: "A" | "B" | "C" | "D";
+  explanation: string;
+}
+
+const QUESTIONS = (bank as { questions: BankQ[] }).questions;
+
+const TOPICS: ("All" | Topic)[] = ["All", "SQL", "Python", "Pandas", "Excel"];
+const DIFFS: ("All" | Difficulty)[] = ["All", "Beginner", "Intermediate", "Advanced"];
+
+const diffStyles: Record<Difficulty, string> = {
+  Beginner: "bg-emerald-500/20 text-emerald-300 border-emerald-500/50",
+  Intermediate: "bg-amber-500/20 text-amber-300 border-amber-500/50",
+  Advanced: "bg-rose-500/20 text-rose-300 border-rose-500/50",
+};
+
+const topicStyles: Record<Topic, string> = {
+  SQL: "bg-sky-500/20 text-sky-300 border-sky-500/50",
+  Python: "bg-yellow-500/20 text-yellow-300 border-yellow-500/50",
+  Pandas: "bg-violet-500/20 text-violet-300 border-violet-500/50",
+  Excel: "bg-green-500/20 text-green-300 border-green-500/50",
+};
+
+export const Route = createFileRoute("/quiz/bank")({
+  head: () => ({
+    meta: [
+      { title: "Interview Quiz Bank — Data Analyst Pocket Cheat Sheet" },
+      { name: "description", content: "50 multiple choice interview prep questions across SQL, Python, Pandas and Excel with explanations." },
+      { property: "og:title", content: "Interview Quiz Bank" },
+      { property: "og:description", content: "50 MCQs across SQL, Python, Pandas and Excel." },
+    ],
+  }),
+  component: BankPage,
+});
+
+function BankPage() {
+  const [topic, setTopic] = useState<"All" | Topic>("All");
+  const [difficulty, setDifficulty] = useState<"All" | Difficulty>("All");
+
+  const filtered = useMemo(
+    () =>
+      QUESTIONS.filter(
+        (q) => (topic === "All" || q.topic === topic) && (difficulty === "All" || q.difficulty === difficulty),
+      ),
+    [topic, difficulty],
+  );
+
+  const counts = useMemo(() => {
+    const c: Record<string, number> = { All: QUESTIONS.length };
+    for (const q of QUESTIONS) c[q.topic] = (c[q.topic] ?? 0) + 1;
+    return c;
+  }, []);
+
+  return (
+    <div className="px-4 lg:px-8 py-6 lg:py-8 max-w-3xl mx-auto">
+      <Link to="/quiz" className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground mb-4">
+        <ArrowLeft className="size-3.5" /> All quizzes
+      </Link>
+
+      <div className="mb-6">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-medium">
+          <Sparkles className="size-3.5" /> Interview bank
+        </div>
+        <h1 className="text-2xl lg:text-3xl font-bold mt-3">50 interview prep MCQs</h1>
+        <p className="text-sm text-muted-foreground mt-1">
+          Filter by topic and difficulty. Tap a question to reveal the answer and the explanation.
+        </p>
+      </div>
+
+      <div className="space-y-3 mb-6">
+        <FilterRow
+          label="Topic"
+          value={topic}
+          options={TOPICS}
+          onChange={(v) => setTopic(v as "All" | Topic)}
+          counts={counts}
+          styleMap={topicStyles}
+        />
+        <FilterRow
+          label="Difficulty"
+          value={difficulty}
+          options={DIFFS}
+          onChange={(v) => setDifficulty(v as "All" | Difficulty)}
+          styleMap={diffStyles}
+        />
+      </div>
+
+      <div className="flex items-center gap-2 text-xs text-muted-foreground mb-3">
+        <Filter className="size-3.5" /> {filtered.length} question{filtered.length === 1 ? "" : "s"}
+      </div>
+
+      <div className="space-y-3">
+        {filtered.map((q) => (
+          <QuestionCard key={q.id} q={q} />
+        ))}
+        {filtered.length === 0 && (
+          <div className="text-center text-sm text-muted-foreground py-10">No questions match these filters.</div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function FilterRow({
+  label,
+  value,
+  options,
+  onChange,
+  counts,
+  styleMap,
+}: {
+  label: string;
+  value: string;
+  options: readonly string[];
+  onChange: (v: string) => void;
+  counts?: Record<string, number>;
+  styleMap?: Record<string, string>;
+}) {
+  return (
+    <div>
+      <div className="text-xs uppercase tracking-wider text-muted-foreground mb-1.5">{label}</div>
+      <div className="flex flex-wrap gap-2">
+        {options.map((o) => {
+          const active = value === o;
+          return (
+            <button
+              key={o}
+              onClick={() => onChange(o)}
+              className={cn(
+                "px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors",
+                active
+                  ? styleMap?.[o] ?? "bg-primary text-primary-foreground border-primary"
+                  : "border-border bg-card text-muted-foreground hover:text-foreground hover:border-primary/40",
+              )}
+            >
+              {o}
+              {counts?.[o] !== undefined && <span className="ml-1.5 opacity-70">{counts[o]}</span>}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+function QuestionCard({ q }: { q: BankQ }) {
+  const [revealed, setRevealed] = useState(false);
+  const [picked, setPicked] = useState<"A" | "B" | "C" | "D" | null>(null);
+  const awardXp = useProgress((s) => s.awardXp);
+
+  const onPick = (key: "A" | "B" | "C" | "D") => {
+    if (revealed) return;
+    setPicked(key);
+    setRevealed(true);
+    if (key === q.correct_answer) {
+      awardXp(XP_PER_QUIZ_CORRECT, `bank-${q.id}`);
+    }
+  };
+
+  return (
+    <div className="rounded-2xl border border-border bg-card shadow-card p-5 animate-fade-in">
+      <div className="flex flex-wrap items-center gap-2 mb-3">
+        <span className={cn("px-2 py-0.5 rounded-full text-[11px] font-bold border", topicStyles[q.topic])}>
+          {q.topic}
+        </span>
+        <span className={cn("px-2 py-0.5 rounded-full text-[11px] font-bold border", diffStyles[q.difficulty])}>
+          {q.difficulty}
+        </span>
+        <span className="text-xs text-muted-foreground ml-auto">#{q.id}</span>
+      </div>
+
+      <h2 className="text-base font-semibold leading-snug">{q.question}</h2>
+
+      <div className="space-y-2 mt-4">
+        {(Object.keys(q.options) as ("A" | "B" | "C" | "D")[]).map((key) => {
+          const isCorrect = key === q.correct_answer;
+          const isPicked = picked === key;
+          const showCorrect = revealed && isCorrect;
+          const showWrong = revealed && isPicked && !isCorrect;
+          return (
+            <button
+              key={key}
+              onClick={() => onPick(key)}
+              disabled={revealed}
+              className={cn(
+                "w-full text-left px-3 py-2.5 rounded-xl border text-sm transition-all flex items-center gap-3",
+                !revealed && "border-border hover:border-primary hover:bg-primary/5",
+                showCorrect && "border-success bg-success/10",
+                showWrong && "border-destructive bg-destructive/10",
+                revealed && !showCorrect && !isPicked && "border-border opacity-60",
+              )}
+            >
+              <span
+                className={cn(
+                  "size-6 rounded-full border flex items-center justify-center text-xs font-mono shrink-0",
+                  showCorrect
+                    ? "bg-success border-success text-success-foreground"
+                    : showWrong
+                      ? "bg-destructive border-destructive text-destructive-foreground"
+                      : "border-border",
+                )}
+              >
+                {showCorrect ? <Check className="size-3.5" /> : key}
+              </span>
+              <span className="flex-1">{q.options[key]}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      {!revealed && (
+        <button
+          onClick={() => setRevealed(true)}
+          className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline"
+        >
+          <Eye className="size-4" /> Show answer
+        </button>
+      )}
+
+      {revealed && (
+        <div className="mt-4 p-4 rounded-xl bg-secondary/60 border border-border animate-fade-in">
+          <div className="text-xs uppercase tracking-wider text-muted-foreground mb-1">
+            Correct answer: <span className="text-success font-bold">{q.correct_answer}</span>
+          </div>
+          <div className="text-xs uppercase tracking-wider text-muted-foreground mt-2 mb-1">Explanation</div>
+          <p className="text-sm leading-relaxed text-white">{q.explanation}</p>
+        </div>
+      )}
+    </div>
+  );
+}

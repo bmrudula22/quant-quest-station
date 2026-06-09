@@ -16,6 +16,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as QuizIndexRouteImport } from './routes/quiz.index'
 import { Route as InterviewIndexRouteImport } from './routes/interview.index'
 import { Route as CheatsheetsIndexRouteImport } from './routes/cheatsheets.index'
+import { Route as QuizBankRouteImport } from './routes/quiz.bank'
 import { Route as QuizTopicIdRouteImport } from './routes/quiz.$topicId'
 import { Route as InterviewTopicIdRouteImport } from './routes/interview.$topicId'
 import { Route as CheatsheetsTopicIdRouteImport } from './routes/cheatsheets.$topicId'
@@ -55,6 +56,11 @@ const CheatsheetsIndexRoute = CheatsheetsIndexRouteImport.update({
   path: '/cheatsheets/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const QuizBankRoute = QuizBankRouteImport.update({
+  id: '/quiz/bank',
+  path: '/quiz/bank',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const QuizTopicIdRoute = QuizTopicIdRouteImport.update({
   id: '/quiz/$topicId',
   path: '/quiz/$topicId',
@@ -79,6 +85,7 @@ export interface FileRoutesByFullPath {
   '/cheatsheets/$topicId': typeof CheatsheetsTopicIdRoute
   '/interview/$topicId': typeof InterviewTopicIdRoute
   '/quiz/$topicId': typeof QuizTopicIdRoute
+  '/quiz/bank': typeof QuizBankRoute
   '/cheatsheets/': typeof CheatsheetsIndexRoute
   '/interview/': typeof InterviewIndexRoute
   '/quiz/': typeof QuizIndexRoute
@@ -91,6 +98,7 @@ export interface FileRoutesByTo {
   '/cheatsheets/$topicId': typeof CheatsheetsTopicIdRoute
   '/interview/$topicId': typeof InterviewTopicIdRoute
   '/quiz/$topicId': typeof QuizTopicIdRoute
+  '/quiz/bank': typeof QuizBankRoute
   '/cheatsheets': typeof CheatsheetsIndexRoute
   '/interview': typeof InterviewIndexRoute
   '/quiz': typeof QuizIndexRoute
@@ -104,6 +112,7 @@ export interface FileRoutesById {
   '/cheatsheets/$topicId': typeof CheatsheetsTopicIdRoute
   '/interview/$topicId': typeof InterviewTopicIdRoute
   '/quiz/$topicId': typeof QuizTopicIdRoute
+  '/quiz/bank': typeof QuizBankRoute
   '/cheatsheets/': typeof CheatsheetsIndexRoute
   '/interview/': typeof InterviewIndexRoute
   '/quiz/': typeof QuizIndexRoute
@@ -118,6 +127,7 @@ export interface FileRouteTypes {
     | '/cheatsheets/$topicId'
     | '/interview/$topicId'
     | '/quiz/$topicId'
+    | '/quiz/bank'
     | '/cheatsheets/'
     | '/interview/'
     | '/quiz/'
@@ -130,6 +140,7 @@ export interface FileRouteTypes {
     | '/cheatsheets/$topicId'
     | '/interview/$topicId'
     | '/quiz/$topicId'
+    | '/quiz/bank'
     | '/cheatsheets'
     | '/interview'
     | '/quiz'
@@ -142,6 +153,7 @@ export interface FileRouteTypes {
     | '/cheatsheets/$topicId'
     | '/interview/$topicId'
     | '/quiz/$topicId'
+    | '/quiz/bank'
     | '/cheatsheets/'
     | '/interview/'
     | '/quiz/'
@@ -155,6 +167,7 @@ export interface RootRouteChildren {
   CheatsheetsTopicIdRoute: typeof CheatsheetsTopicIdRoute
   InterviewTopicIdRoute: typeof InterviewTopicIdRoute
   QuizTopicIdRoute: typeof QuizTopicIdRoute
+  QuizBankRoute: typeof QuizBankRoute
   CheatsheetsIndexRoute: typeof CheatsheetsIndexRoute
   InterviewIndexRoute: typeof InterviewIndexRoute
   QuizIndexRoute: typeof QuizIndexRoute
@@ -211,6 +224,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CheatsheetsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/quiz/bank': {
+      id: '/quiz/bank'
+      path: '/quiz/bank'
+      fullPath: '/quiz/bank'
+      preLoaderRoute: typeof QuizBankRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/quiz/$topicId': {
       id: '/quiz/$topicId'
       path: '/quiz/$topicId'
@@ -243,6 +263,7 @@ const rootRouteChildren: RootRouteChildren = {
   CheatsheetsTopicIdRoute: CheatsheetsTopicIdRoute,
   InterviewTopicIdRoute: InterviewTopicIdRoute,
   QuizTopicIdRoute: QuizTopicIdRoute,
+  QuizBankRoute: QuizBankRoute,
   CheatsheetsIndexRoute: CheatsheetsIndexRoute,
   InterviewIndexRoute: InterviewIndexRoute,
   QuizIndexRoute: QuizIndexRoute,

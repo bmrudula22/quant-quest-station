@@ -2,9 +2,11 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { quizzes } from "@/data/quizzes";
 import { getTopic } from "@/data/topics";
 import * as Icons from "lucide-react";
-import { Brain, ArrowRight } from "lucide-react";
+import { Brain, ArrowRight, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useProgress } from "@/store/progress";
+import bank from "@/data/quizBank.json";
+
 
 export const Route = createFileRoute("/quiz/")({
   head: () => ({
@@ -36,6 +38,24 @@ function QuizIndex() {
           Pick a topic. Each quiz is 6–8 multiple choice questions with instant feedback.
         </p>
       </div>
+
+      <Link
+        to="/quiz/bank"
+        className="group block mb-6 rounded-2xl border border-primary/40 bg-gradient-to-br from-primary/10 to-primary/5 p-5 shadow-card hover-lift"
+      >
+        <div className="flex items-center gap-3">
+          <div className="size-11 rounded-xl flex items-center justify-center bg-primary text-primary-foreground">
+            <Sparkles className="size-5" />
+          </div>
+          <div className="flex-1">
+            <div className="font-semibold">Interview prep bank</div>
+            <div className="text-xs text-muted-foreground">
+              {(bank as { questions: unknown[] }).questions.length} MCQs · filter by SQL / Python / Pandas / Excel · with explanations
+            </div>
+          </div>
+          <ArrowRight className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
+        </div>
+      </Link>
 
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {Object.keys(quizzes).map((id) => {
