@@ -160,19 +160,42 @@ function FilterRow({
   );
 }
 
-function QuestionCard({ q }: { q: BankQ }) {
+function QuestionCard({ q, timerSeconds }: { q: BankQ; timerSeconds: number }) {
   const [revealed, setRevealed] = useState(false);
   const [picked, setPicked] = useState<"A" | "B" | "C" | "D" | null>(null);
+  const [timeLeft, setTimeLeft] = useState(timerSeconds);
+  const [running, setRunning] = useState(false);
   const awardXp = useProgress((s) => s.awardXp);
+
+  useEffect(() => {
+    setTimeLeft(timerSeconds);
+    setRunning(false);
+    setRevealed(false);
+    setPicked(null);
+  }, [timerSeconds, q.id]);
+
+  useEffect(() => {
+    if (!running || revealed || timerSeconds === 0) return;
+    if (timeLeft <= 0) {
+      setRevealed(true);
+      setRunning(false);
+      return;
+    }
+    const t = setTimeout(() => setTimeLeft((s) => s - 1), 1000);
+    return () => clearTimeout(t);
+  }, [running, timeLeft, revealed, timerSeconds]);
 
   const onPick = (key: "A" | "B" | "C" | "D") => {
     if (revealed) return;
     setPicked(key);
     setRevealed(true);
+    setRunning(false);
     if (key === q.correct_answer) {
       awardXp(XP_PER_QUIZ_CORRECT, `bank-${q.id}`);
     }
   };
+
+  const pct = timerSeconds > 0 ? Math.max(0, (timeLeft / timerSeconds) * 100) : 0;
 
   return (
     <div className="rounded-2xl border border-border bg-card shadow-card p-5 animate-fade-in">
@@ -185,6 +208,31 @@ function QuestionCard({ q }: { q: BankQ }) {
         </span>
         <span className="text-xs text-muted-foreground ml-auto">#{q.id}</span>
       </div>
+
+      {timerSeconds > 0 && (
+        <div className="mb-3">
+          <div className="flex items-center gap-2 mb-1.5">
+            <Timer className={cn("size-3.5", timeLeft <= 5 && running ? "text-destructive" : "text-muted-foreground")} />
+            <span className={cn("text-xs font-mono font-semibold", timeLeft <= 5 && running ? "text-destructive" : "text-muted-foreground")}>
+              {timeLeft}s
+            </span>
+            {!revealed && (
+              <button
+                onClick={() => setRunning((r) => !r)}
+                className="ml-auto inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline"
+              >
+                {running ? <><Pause className="size-3" /> Pause</> : <><Play className="size-3" /> {timeLeft === timerSeconds ? "Start" : "Resume"}</>}
+              </button>
+            )}
+          </div>
+          <div className="h-1 rounded-full bg-secondary overflow-hidden">
+            <div
+              className={cn("h-full transition-[width] duration-1000 linear", timeLeft <= 5 ? "bg-destructive" : "bg-primary")}
+              style={{ width: `${pct}%` }}
+            />
+          </div>
+        </div>
+      )}
 
       <h2 className="text-base font-semibold leading-snug">{q.question}</h2>
 
@@ -235,14 +283,16 @@ function QuestionCard({ q }: { q: BankQ }) {
       )}
 
       {revealed && (
-        <div className="mt-4 p-4 rounded-xl bg-secondary/60 border border-border animate-fade-in">
-          <div className="text-xs uppercase tracking-wider text-muted-foreground mb-1">
-            Correct answer: <span className="text-success font-bold">{q.correct_answer}</span>
+        <div className="mt-4 p-4 rounded-xl bg-background border-2 border-primary/40 animate-fade-in">
+          <div className="text-xs uppercase tracking-wider text-muted-foreground mb-1 font-bold">
+            Correct answer: <span className="text-success font-bold text-sm">{q.correct_answer}</span>
           </div>
-          <div className="text-xs uppercase tracking-wider text-muted-foreground mt-2 mb-1">Explanation</div>
-          <p className="text-sm leading-relaxed text-white">{q.explanation}</p>
+          <div className="text-xs uppercase tracking-wider text-primary mt-3 mb-1.5 font-bold">Explanation</div>
+          <p className="text-sm leading-relaxed text-foreground font-medium">{q.explanation}</p>
         </div>
       )}
     </div>
   );
+}
+
 }
