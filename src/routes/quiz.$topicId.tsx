@@ -23,7 +23,7 @@ export const Route = createFileRoute("/quiz/$topicId")({
     ],
   }),
   notFoundComponent: () => <div className="p-8 text-center text-muted-foreground">Quiz not found.</div>,
-  errorComponent: ({ error }) => <div className="p-8 text-center text-destructive">{error.message}</div>,
+  errorComponent: ({ error }) => <div className="p-8 text-center text-destructive">{(error as Error).message}</div>,
   component: QuizSession,
 });
 
