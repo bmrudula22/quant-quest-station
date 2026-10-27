@@ -9,26 +9,21 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as ProgressRouteImport } from './routes/progress'
-import { Route as FeedbackRouteImport } from './routes/feedback'
-import { Route as FavoritesRouteImport } from './routes/favorites'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as QuizIndexRouteImport } from './routes/quiz.index'
-import { Route as InterviewIndexRouteImport } from './routes/interview.index'
+import { Route as FavoritesRouteImport } from './routes/favorites'
+import { Route as FeedbackRouteImport } from './routes/feedback'
+import { Route as ProgressRouteImport } from './routes/progress'
 import { Route as CheatsheetsIndexRouteImport } from './routes/cheatsheets.index'
-import { Route as QuizBankRouteImport } from './routes/quiz.bank'
-import { Route as QuizTopicIdRouteImport } from './routes/quiz.$topicId'
-import { Route as InterviewTopicIdRouteImport } from './routes/interview.$topicId'
 import { Route as CheatsheetsTopicIdRouteImport } from './routes/cheatsheets.$topicId'
+import { Route as InterviewIndexRouteImport } from './routes/interview.index'
+import { Route as InterviewTopicIdRouteImport } from './routes/interview.$topicId'
+import { Route as QuizIndexRouteImport } from './routes/quiz.index'
+import { Route as QuizTopicIdRouteImport } from './routes/quiz.$topicId'
+import { Route as QuizBankRouteImport } from './routes/quiz.bank'
 
-const ProgressRoute = ProgressRouteImport.update({
-  id: '/progress',
-  path: '/progress',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const FeedbackRoute = FeedbackRouteImport.update({
-  id: '/feedback',
-  path: '/feedback',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FavoritesRoute = FavoritesRouteImport.update({
@@ -36,19 +31,14 @@ const FavoritesRoute = FavoritesRouteImport.update({
   path: '/favorites',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const FeedbackRoute = FeedbackRouteImport.update({
+  id: '/feedback',
+  path: '/feedback',
   getParentRoute: () => rootRouteImport,
 } as any)
-const QuizIndexRoute = QuizIndexRouteImport.update({
-  id: '/quiz/',
-  path: '/quiz/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const InterviewIndexRoute = InterviewIndexRouteImport.update({
-  id: '/interview/',
-  path: '/interview/',
+const ProgressRoute = ProgressRouteImport.update({
+  id: '/progress',
+  path: '/progress',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CheatsheetsIndexRoute = CheatsheetsIndexRouteImport.update({
@@ -56,14 +46,14 @@ const CheatsheetsIndexRoute = CheatsheetsIndexRouteImport.update({
   path: '/cheatsheets/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const QuizBankRoute = QuizBankRouteImport.update({
-  id: '/quiz/bank',
-  path: '/quiz/bank',
+const CheatsheetsTopicIdRoute = CheatsheetsTopicIdRouteImport.update({
+  id: '/cheatsheets/$topicId',
+  path: '/cheatsheets/$topicId',
   getParentRoute: () => rootRouteImport,
 } as any)
-const QuizTopicIdRoute = QuizTopicIdRouteImport.update({
-  id: '/quiz/$topicId',
-  path: '/quiz/$topicId',
+const InterviewIndexRoute = InterviewIndexRouteImport.update({
+  id: '/interview/',
+  path: '/interview/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const InterviewTopicIdRoute = InterviewTopicIdRouteImport.update({
@@ -71,9 +61,19 @@ const InterviewTopicIdRoute = InterviewTopicIdRouteImport.update({
   path: '/interview/$topicId',
   getParentRoute: () => rootRouteImport,
 } as any)
-const CheatsheetsTopicIdRoute = CheatsheetsTopicIdRouteImport.update({
-  id: '/cheatsheets/$topicId',
-  path: '/cheatsheets/$topicId',
+const QuizIndexRoute = QuizIndexRouteImport.update({
+  id: '/quiz/',
+  path: '/quiz/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QuizTopicIdRoute = QuizTopicIdRouteImport.update({
+  id: '/quiz/$topicId',
+  path: '/quiz/$topicId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QuizBankRoute = QuizBankRouteImport.update({
+  id: '/quiz/bank',
+  path: '/quiz/bank',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -175,18 +175,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/progress': {
-      id: '/progress'
-      path: '/progress'
-      fullPath: '/progress'
-      preLoaderRoute: typeof ProgressRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/feedback': {
-      id: '/feedback'
-      path: '/feedback'
-      fullPath: '/feedback'
-      preLoaderRoute: typeof FeedbackRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/favorites': {
@@ -196,25 +189,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FavoritesRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/feedback': {
+      id: '/feedback'
+      path: '/feedback'
+      fullPath: '/feedback'
+      preLoaderRoute: typeof FeedbackRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/quiz/': {
-      id: '/quiz/'
-      path: '/quiz'
-      fullPath: '/quiz/'
-      preLoaderRoute: typeof QuizIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/interview/': {
-      id: '/interview/'
-      path: '/interview'
-      fullPath: '/interview/'
-      preLoaderRoute: typeof InterviewIndexRouteImport
+    '/progress': {
+      id: '/progress'
+      path: '/progress'
+      fullPath: '/progress'
+      preLoaderRoute: typeof ProgressRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/cheatsheets/': {
@@ -224,18 +210,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CheatsheetsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/quiz/bank': {
-      id: '/quiz/bank'
-      path: '/quiz/bank'
-      fullPath: '/quiz/bank'
-      preLoaderRoute: typeof QuizBankRouteImport
+    '/cheatsheets/$topicId': {
+      id: '/cheatsheets/$topicId'
+      path: '/cheatsheets/$topicId'
+      fullPath: '/cheatsheets/$topicId'
+      preLoaderRoute: typeof CheatsheetsTopicIdRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/quiz/$topicId': {
-      id: '/quiz/$topicId'
-      path: '/quiz/$topicId'
-      fullPath: '/quiz/$topicId'
-      preLoaderRoute: typeof QuizTopicIdRouteImport
+    '/interview/': {
+      id: '/interview/'
+      path: '/interview'
+      fullPath: '/interview/'
+      preLoaderRoute: typeof InterviewIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/interview/$topicId': {
@@ -245,11 +231,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof InterviewTopicIdRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/cheatsheets/$topicId': {
-      id: '/cheatsheets/$topicId'
-      path: '/cheatsheets/$topicId'
-      fullPath: '/cheatsheets/$topicId'
-      preLoaderRoute: typeof CheatsheetsTopicIdRouteImport
+    '/quiz/': {
+      id: '/quiz/'
+      path: '/quiz'
+      fullPath: '/quiz/'
+      preLoaderRoute: typeof QuizIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/quiz/$topicId': {
+      id: '/quiz/$topicId'
+      path: '/quiz/$topicId'
+      fullPath: '/quiz/$topicId'
+      preLoaderRoute: typeof QuizTopicIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/quiz/bank': {
+      id: '/quiz/bank'
+      path: '/quiz/bank'
+      fullPath: '/quiz/bank'
+      preLoaderRoute: typeof QuizBankRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
