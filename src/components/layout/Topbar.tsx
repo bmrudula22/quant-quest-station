@@ -1,13 +1,19 @@
-import { Moon, Sun, Search, Sparkles } from "lucide-react";
-import { Link } from "@tanstack/react-router";
+import { Moon, Sun, Search, Sparkles, LogOut } from "lucide-react";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { useTheme } from "@/store/theme";
 import { useEffect, useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
+import { toast } from "sonner";
 import { SearchPalette } from "@/components/SearchPalette";
 import { Button } from "@/components/ui/button";
+import { useAuth } from "@/hooks/use-auth";
 
 export function Topbar() {
   const { theme, toggle } = useTheme();
   const [open, setOpen] = useState(false);
+  const { user, loading, signOut } = useAuth();
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -19,6 +25,21 @@ export function Topbar() {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, []);
+
+  const handleSignOut = async () => {
+    await queryClient.cancelQueries();
+    queryClient.clear();
+    await signOut();
+    toast.success("Signed out");
+    navigate({ to: "/auth", replace: true });
+  };
+
+  const initials = (user?.user_metadata?.full_name as string | undefined)
+    ?.split(" ")
+    .map((p) => p[0])
+    .slice(0, 2)
+    .join("")
+    .toUpperCase();
 
   return (
     <>
@@ -42,6 +63,40 @@ export function Topbar() {
               ⌘K
             </kbd>
           </button>
+
+          {!loading &&
+            (user ? (
+              <div className="flex items-center gap-1.5">
+                <div
+                  className="size-8 rounded-full overflow-hidden border border-border bg-secondary flex items-center justify-center"
+                  title={user.email ?? undefined}
+                >
+                  {user.user_metadata?.avatar_url ? (
+                    <img
+                      src={user.user_metadata.avatar_url as string}
+                      alt={user.user_metadata?.full_name ?? "Profile"}
+                      className="size-full object-cover"
+                      referrerPolicy="no-referrer"
+                    />
+                  ) : (
+                    <span className="text-xs font-semibold text-foreground">{initials || "U"}</span>
+                  )}
+                </div>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={handleSignOut}
+                  aria-label="Sign out"
+                  title="Sign out"
+                >
+                  <LogOut className="size-4" />
+                </Button>
+              </div>
+            ) : (
+              <Button variant="outline" size="sm" asChild>
+                <Link to="/auth">Sign in</Link>
+              </Button>
+            ))}
 
           <Button variant="ghost" size="icon" onClick={toggle} aria-label="Toggle theme">
             {theme === "dark" ? <Sun className="size-4" /> : <Moon className="size-4" />}
