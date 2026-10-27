@@ -30,7 +30,7 @@ export const Route = createFileRoute("/cheatsheets/$topicId")({
       <Link to="/cheatsheets" className="text-primary hover:underline mt-2 inline-block">Back to cheat sheets</Link>
     </div>
   ),
-  errorComponent: ({ error }) => <div className="p-8 text-center text-destructive">{error.message}</div>,
+  errorComponent: ({ error }) => <div className="p-8 text-center text-destructive">{(error as Error).message}</div>,
   component: TopicPage,
 });
 
