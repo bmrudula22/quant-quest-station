@@ -13,6 +13,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useFeedback, feedbackTypeLabels, type FeedbackType } from "@/store/feedback";
+import { supabase } from "@/integrations/supabase/client";
 
 export function FeedbackForm() {
   const addFeedback = useFeedback((s) => s.addFeedback);
@@ -26,7 +27,7 @@ export function FeedbackForm() {
   const messageValid = message.trim().length >= 10 && message.length <= 1000;
   const emailValid = !email || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!messageValid) {
       toast.error("Please write at least 10 characters.");
@@ -37,18 +38,31 @@ export function FeedbackForm() {
       return;
     }
     setSubmitting(true);
-    addFeedback({
+    const entry = {
       type,
       name: name.trim() || undefined,
       email: email.trim() || undefined,
       message: message.trim(),
+    };
+    const { data: auth } = await supabase.auth.getUser();
+    const { error } = await supabase.from("feedback").insert({
+      type: entry.type,
+      name: entry.name ?? null,
+      email: entry.email ?? null,
+      message: entry.message,
+      user_id: auth.user?.id ?? null,
     });
-    toast.success("Thanks! Your feedback was saved.");
+    setSubmitting(false);
+    if (error) {
+      toast.error("Couldn't send feedback. Please try again.");
+      return;
+    }
+    addFeedback(entry);
+    toast.success("Thanks! Your feedback was sent.");
     setMessage("");
     setName("");
     setEmail("");
     setType("suggestion");
-    setSubmitting(false);
   };
 
   return (
