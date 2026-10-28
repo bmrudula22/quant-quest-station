@@ -75,7 +75,7 @@ function FeedbackPage() {
             ))}
           </ul>
           <p className="text-[11px] text-muted-foreground">
-            Feedback is stored locally in your browser.
+            Feedback is sent to our team; this history is kept on your device.
           </p>
         </section>
       )}
