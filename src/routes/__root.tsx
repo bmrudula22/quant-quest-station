@@ -15,7 +15,6 @@ import appCss from "../styles.css?url";
 import { Sidebar } from "@/components/layout/Sidebar";
 import { Topbar } from "@/components/layout/Topbar";
 import { BottomNav } from "@/components/layout/BottomNav";
-import { AssistantFAB } from "@/components/AssistantFAB";
 import { Toaster } from "@/components/ui/sonner";
 
 function NotFoundComponent() {
@@ -130,7 +129,6 @@ function RootComponent() {
           </main>
         </div>
         <BottomNav />
-        <AssistantFAB />
         <Toaster />
       </div>
     </QueryClientProvider>
