@@ -96,7 +96,7 @@ function BankPage() {
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-medium">
           <Sparkles className="size-3.5" /> Interview bank
         </div>
-        <h1 className="text-2xl lg:text-3xl font-bold mt-3">50 interview prep MCQs</h1>
+        <h1 className="text-2xl lg:text-3xl font-bold mt-3">{QUESTIONS.length} interview prep MCQs</h1>
         <p className="text-sm text-muted-foreground mt-1">
           Filter by topic and difficulty. Tap a question to reveal the answer and the explanation.
         </p>
