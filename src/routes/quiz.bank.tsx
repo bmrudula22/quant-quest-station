@@ -7,7 +7,7 @@ import bank from "@/data/quizBank.json";
 import { useProgress } from "@/store/progress";
 import { XP_PER_QUIZ_CORRECT } from "@/lib/xp";
 
-type Topic = "SQL" | "Python" | "Pandas" | "Excel";
+type Topic = "SQL" | "Python" | "Pandas" | "Excel" | "NumPy" | "Data Visualization";
 type Difficulty = "Beginner" | "Intermediate" | "Advanced";
 
 interface BankQ {
@@ -22,7 +22,7 @@ interface BankQ {
 
 const QUESTIONS = (bank as { questions: BankQ[] }).questions;
 
-const TOPICS: ("All" | Topic)[] = ["All", "SQL", "Python", "Pandas", "Excel"];
+const TOPICS: ("All" | Topic)[] = ["All", "SQL", "Python", "Pandas", "Excel", "NumPy", "Data Visualization"];
 const DIFFS: ("All" | Difficulty)[] = ["All", "Beginner", "Intermediate", "Advanced"];
 
 const diffStyles: Record<Difficulty, string> = {
@@ -36,15 +36,17 @@ const topicStyles: Record<Topic, string> = {
   Python: "bg-yellow-500/20 text-yellow-300 border-yellow-500/50",
   Pandas: "bg-violet-500/20 text-violet-300 border-violet-500/50",
   Excel: "bg-green-500/20 text-green-300 border-green-500/50",
+  NumPy: "bg-orange-500/20 text-orange-300 border-orange-500/50",
+  "Data Visualization": "bg-pink-500/20 text-pink-300 border-pink-500/50",
 };
 
 export const Route = createFileRoute("/quiz/bank")({
   head: () => ({
     meta: [
       { title: "Interview Quiz Bank — Data Analyst Pocket Cheat Sheet" },
-      { name: "description", content: "50 multiple choice interview prep questions across SQL, Python, Pandas and Excel with explanations." },
+      { name: "description", content: "Interview prep MCQs across SQL, Python, Pandas, Excel, NumPy and Data Visualization with explanations." },
       { property: "og:title", content: "Interview Quiz Bank" },
-      { property: "og:description", content: "50 MCQs across SQL, Python, Pandas and Excel." },
+      { property: "og:description", content: "MCQs across SQL, Python, Pandas, Excel, NumPy and Data Visualization." },
     ],
   }),
   component: BankPage,
@@ -94,7 +96,7 @@ function BankPage() {
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-medium">
           <Sparkles className="size-3.5" /> Interview bank
         </div>
-        <h1 className="text-2xl lg:text-3xl font-bold mt-3">50 interview prep MCQs</h1>
+        <h1 className="text-2xl lg:text-3xl font-bold mt-3">{QUESTIONS.length} interview prep MCQs</h1>
         <p className="text-sm text-muted-foreground mt-1">
           Filter by topic and difficulty. Tap a question to reveal the answer and the explanation.
         </p>

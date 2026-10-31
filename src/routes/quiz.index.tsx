@@ -50,7 +50,7 @@ function QuizIndex() {
           <div className="flex-1">
             <div className="font-semibold">Interview prep bank</div>
             <div className="text-xs text-muted-foreground">
-              {(bank as { questions: unknown[] }).questions.length} MCQs · filter by SQL / Python / Pandas / Excel · with explanations
+              {(bank as { questions: unknown[] }).questions.length} MCQs · filter by SQL / Python / Pandas / Excel / NumPy / Data Viz · with explanations
             </div>
           </div>
           <ArrowRight className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5" />

@@ -699,6 +699,622 @@
       },
       "correct_answer": "C",
       "explanation": "Calculated Fields uniquely establish internal mathematically derived vectors inside nested Pivot infrastructures evading altering literal source architecture directly."
+    },
+    {
+      "id": 51,
+      "topic": "NumPy",
+      "difficulty": "Beginner",
+      "question": "What does np.arange(0, 10, 3) return?",
+      "options": {
+        "A": "[0, 3, 6, 9]",
+        "B": "[0, 3, 6]",
+        "C": "[3, 6, 9]",
+        "D": "[0, 3, 6, 9, 12]"
+      },
+      "correct_answer": "A",
+      "explanation": "arange excludes the stop value, stepping 0,3,6,9."
+    },
+    {
+      "id": 52,
+      "topic": "NumPy",
+      "difficulty": "Beginner",
+      "question": "What is the shape of np.zeros((3, 4))?",
+      "options": {
+        "A": "(4, 3)",
+        "B": "(3, 4)",
+        "C": "(12,)",
+        "D": "(3,)"
+      },
+      "correct_answer": "B",
+      "explanation": "The tuple you pass is the shape: 3 rows, 4 columns."
+    },
+    {
+      "id": 53,
+      "topic": "NumPy",
+      "difficulty": "Beginner",
+      "question": "Which attribute gives the data type of array elements?",
+      "options": {
+        "A": "arr.type",
+        "B": "arr.dtype",
+        "C": "arr.kind",
+        "D": "arr.format"
+      },
+      "correct_answer": "B",
+      "explanation": "arr.dtype returns the element type, e.g. int64 or float64."
+    },
+    {
+      "id": 54,
+      "topic": "NumPy",
+      "difficulty": "Intermediate",
+      "question": "What is the result of np.array([1,2,3]) * 2?",
+      "options": {
+        "A": "[1,2,3,1,2,3]",
+        "B": "[2,4,6]",
+        "C": "Error",
+        "D": "[3,4,5]"
+      },
+      "correct_answer": "B",
+      "explanation": "NumPy operations are vectorized, so each element is multiplied. A Python list would repeat instead."
+    },
+    {
+      "id": 55,
+      "topic": "NumPy",
+      "difficulty": "Intermediate",
+      "question": "Can arrays of shape (3,1) and (1,4) be added?",
+      "options": {
+        "A": "No, shapes must match",
+        "B": "Yes, result is (3,4)",
+        "C": "Yes, result is (3,1)",
+        "D": "Yes, result is (1,4)"
+      },
+      "correct_answer": "B",
+      "explanation": "Broadcasting stretches size-1 dimensions, giving a (3,4) result."
+    },
+    {
+      "id": 56,
+      "topic": "NumPy",
+      "difficulty": "Intermediate",
+      "question": "For a 2D array, what does arr.sum(axis=0) return?",
+      "options": {
+        "A": "Sum of each row",
+        "B": "Sum of each column",
+        "C": "Total sum",
+        "D": "Cumulative sum"
+      },
+      "correct_answer": "B",
+      "explanation": "axis=0 collapses rows, leaving one sum per column."
+    },
+    {
+      "id": 57,
+      "topic": "NumPy",
+      "difficulty": "Intermediate",
+      "question": "What does np.where(arr > 0, 1, -1) do?",
+      "options": {
+        "A": "Returns indexes where arr > 0",
+        "B": "Replaces positives with 1 and others with -1",
+        "C": "Deletes negatives",
+        "D": "Sorts the array"
+      },
+      "correct_answer": "B",
+      "explanation": "With three arguments np.where acts as a vectorized if/else."
+    },
+    {
+      "id": 58,
+      "topic": "NumPy",
+      "difficulty": "Advanced",
+      "question": "b = a[1:3]; b[0] = 99. What happens to a?",
+      "options": {
+        "A": "Unchanged",
+        "B": "a[1] becomes 99",
+        "C": "Error",
+        "D": "a[0] becomes 99"
+      },
+      "correct_answer": "B",
+      "explanation": "Basic slicing returns a view sharing memory. Use .copy() to avoid this."
+    },
+    {
+      "id": 59,
+      "topic": "NumPy",
+      "difficulty": "Advanced",
+      "question": "Which performs matrix multiplication of 2D arrays A and B?",
+      "options": {
+        "A": "A * B",
+        "B": "A @ B",
+        "C": "A + B",
+        "D": "A ** B"
+      },
+      "correct_answer": "B",
+      "explanation": "@ (or np.dot / np.matmul) is matrix multiplication; * is element-wise."
+    },
+    {
+      "id": 60,
+      "topic": "NumPy",
+      "difficulty": "Advanced",
+      "question": "What does arr.reshape(-1, 1) do to a 1D array of 6 elements?",
+      "options": {
+        "A": "Returns shape (1, 6)",
+        "B": "Returns shape (6, 1)",
+        "C": "Raises an error",
+        "D": "Flattens it"
+      },
+      "correct_answer": "B",
+      "explanation": "-1 lets NumPy infer that dimension, giving a single column (6,1)."
+    },
+    {
+      "id": 61,
+      "topic": "Data Visualization",
+      "difficulty": "Beginner",
+      "question": "Which chart best shows the distribution of one numeric variable?",
+      "options": {
+        "A": "Pie chart",
+        "B": "Histogram",
+        "C": "Line chart",
+        "D": "Scatter plot"
+      },
+      "correct_answer": "B",
+      "explanation": "A histogram bins values to show the shape of the distribution."
+    },
+    {
+      "id": 62,
+      "topic": "Data Visualization",
+      "difficulty": "Beginner",
+      "question": "Which chart best shows a trend over time?",
+      "options": {
+        "A": "Line chart",
+        "B": "Pie chart",
+        "C": "Box plot",
+        "D": "Heatmap"
+      },
+      "correct_answer": "A",
+      "explanation": "Line charts connect ordered points, ideal for time series."
+    },
+    {
+      "id": 63,
+      "topic": "Data Visualization",
+      "difficulty": "Beginner",
+      "question": "Which chart best shows the relationship between two numeric variables?",
+      "options": {
+        "A": "Bar chart",
+        "B": "Scatter plot",
+        "C": "Pie chart",
+        "D": "Histogram"
+      },
+      "correct_answer": "B",
+      "explanation": "Each point is one observation, revealing correlation and clusters."
+    },
+    {
+      "id": 64,
+      "topic": "Data Visualization",
+      "difficulty": "Intermediate",
+      "question": "What does the box in a box plot represent?",
+      "options": {
+        "A": "Min to max",
+        "B": "Interquartile range (Q1 to Q3)",
+        "C": "Mean ± 1 std",
+        "D": "95% confidence interval"
+      },
+      "correct_answer": "B",
+      "explanation": "The box spans Q1 to Q3 with the median line; points past the whiskers are outliers."
+    },
+    {
+      "id": 65,
+      "topic": "Data Visualization",
+      "difficulty": "Intermediate",
+      "question": "When is a pie chart a poor choice?",
+      "options": {
+        "A": "Two categories",
+        "B": "Many categories with similar sizes",
+        "C": "Parts of a whole",
+        "D": "Showing 50/50 splits"
+      },
+      "correct_answer": "B",
+      "explanation": "People struggle to compare similar angles; a sorted bar chart is clearer."
+    },
+    {
+      "id": 66,
+      "topic": "Data Visualization",
+      "difficulty": "Intermediate",
+      "question": "In Matplotlib, what does fig, ax = plt.subplots() return?",
+      "options": {
+        "A": "Two figures",
+        "B": "A Figure and an Axes object",
+        "C": "A chart and its data",
+        "D": "A list of plots"
+      },
+      "correct_answer": "B",
+      "explanation": "The object-oriented API: Figure is the canvas, Axes is the plot you draw on."
+    },
+    {
+      "id": 67,
+      "topic": "Data Visualization",
+      "difficulty": "Intermediate",
+      "question": "Which Seaborn function visualizes a correlation matrix?",
+      "options": {
+        "A": "sns.histplot",
+        "B": "sns.heatmap",
+        "C": "sns.lineplot",
+        "D": "sns.countplot"
+      },
+      "correct_answer": "B",
+      "explanation": "sns.heatmap(df.corr(), annot=True) colours each correlation value."
+    },
+    {
+      "id": 68,
+      "topic": "Data Visualization",
+      "difficulty": "Advanced",
+      "question": "By default, what do the black lines on sns.barplot bars show?",
+      "options": {
+        "A": "Min and max",
+        "B": "Confidence interval of the mean",
+        "C": "Standard deviation",
+        "D": "Outliers"
+      },
+      "correct_answer": "B",
+      "explanation": "barplot shows the mean with a bootstrapped 95% confidence interval by default."
+    },
+    {
+      "id": 69,
+      "topic": "Data Visualization",
+      "difficulty": "Advanced",
+      "question": "Why is a bar chart with a truncated y-axis misleading?",
+      "options": {
+        "A": "It hides categories",
+        "B": "It exaggerates differences between bars",
+        "C": "It changes the data",
+        "D": "It removes labels"
+      },
+      "correct_answer": "B",
+      "explanation": "Bar length encodes value, so bars should start at zero."
+    },
+    {
+      "id": 70,
+      "topic": "Data Visualization",
+      "difficulty": "Advanced",
+      "question": "Which Plotly module gives one-line interactive charts from a DataFrame?",
+      "options": {
+        "A": "plotly.graph_objects",
+        "B": "plotly.express",
+        "C": "plotly.io",
+        "D": "plotly.subplots"
+      },
+      "correct_answer": "B",
+      "explanation": "plotly.express (px) builds charts like px.scatter(df, x=..., y=...) quickly."
+    },
+    {
+      "id": 71,
+      "topic": "SQL",
+      "difficulty": "Intermediate",
+      "question": "Which clause is logically executed first?",
+      "options": {
+        "A": "SELECT",
+        "B": "WHERE",
+        "C": "FROM",
+        "D": "ORDER BY"
+      },
+      "correct_answer": "C",
+      "explanation": "Order: FROM/JOIN → WHERE → GROUP BY → HAVING → SELECT → ORDER BY → LIMIT."
+    },
+    {
+      "id": 72,
+      "topic": "SQL",
+      "difficulty": "Intermediate",
+      "question": "What is the difference between COUNT(*) and COUNT(col)?",
+      "options": {
+        "A": "None",
+        "B": "COUNT(col) ignores NULLs",
+        "C": "COUNT(*) ignores NULLs",
+        "D": "COUNT(col) counts distinct"
+      },
+      "correct_answer": "B",
+      "explanation": "COUNT(*) counts all rows; COUNT(col) skips NULL values in that column."
+    },
+    {
+      "id": 73,
+      "topic": "SQL",
+      "difficulty": "Beginner",
+      "question": "Which keyword removes duplicates when combining two queries?",
+      "options": {
+        "A": "UNION ALL",
+        "B": "UNION",
+        "C": "JOIN",
+        "D": "DISTINCT ON"
+      },
+      "correct_answer": "B",
+      "explanation": "UNION de-duplicates; UNION ALL keeps every row and is faster."
+    },
+    {
+      "id": 74,
+      "topic": "SQL",
+      "difficulty": "Advanced",
+      "question": "Scores 100, 90, 90, 80: what RANK() does 80 get?",
+      "options": {
+        "A": "3",
+        "B": "4",
+        "C": "2",
+        "D": "5"
+      },
+      "correct_answer": "B",
+      "explanation": "RANK leaves a gap after ties (1,2,2,4); DENSE_RANK would give 3."
+    },
+    {
+      "id": 75,
+      "topic": "SQL",
+      "difficulty": "Advanced",
+      "question": "Why can't you use a SELECT alias in WHERE?",
+      "options": {
+        "A": "Aliases are case sensitive",
+        "B": "WHERE runs before SELECT",
+        "C": "Aliases only work in JOINs",
+        "D": "It is allowed"
+      },
+      "correct_answer": "B",
+      "explanation": "WHERE is evaluated before SELECT, so the alias doesn't exist yet."
+    },
+    {
+      "id": 76,
+      "topic": "SQL",
+      "difficulty": "Intermediate",
+      "question": "What does COALESCE(a, b, 0) return?",
+      "options": {
+        "A": "The sum",
+        "B": "The first non-NULL value",
+        "C": "The largest value",
+        "D": "NULL if any is NULL"
+      },
+      "correct_answer": "B",
+      "explanation": "COALESCE returns its first non-NULL argument."
+    },
+    {
+      "id": 77,
+      "topic": "Python",
+      "difficulty": "Beginner",
+      "question": "What does 7 // 2 return?",
+      "options": {
+        "A": "3.5",
+        "B": "3",
+        "C": "4",
+        "D": "1"
+      },
+      "correct_answer": "B",
+      "explanation": "// is floor division."
+    },
+    {
+      "id": 78,
+      "topic": "Python",
+      "difficulty": "Intermediate",
+      "question": "a = [1,2]; b = a; b.append(3). What is a?",
+      "options": {
+        "A": "[1,2]",
+        "B": "[1,2,3]",
+        "C": "Error",
+        "D": "[3]"
+      },
+      "correct_answer": "B",
+      "explanation": "b and a refer to the same list. Use a.copy() for an independent list."
+    },
+    {
+      "id": 79,
+      "topic": "Python",
+      "difficulty": "Advanced",
+      "question": "def f(x, lst=[]): lst.append(x); return lst. What does f(1); f(2) return on the second call?",
+      "options": {
+        "A": "[2]",
+        "B": "[1, 2]",
+        "C": "[]",
+        "D": "Error"
+      },
+      "correct_answer": "B",
+      "explanation": "Default arguments are created once, so the same list is reused. Use lst=None instead."
+    },
+    {
+      "id": 80,
+      "topic": "Python",
+      "difficulty": "Intermediate",
+      "question": "What does d.get('missing', 0) return if the key doesn't exist?",
+      "options": {
+        "A": "KeyError",
+        "B": "None",
+        "C": "0",
+        "D": "False"
+      },
+      "correct_answer": "C",
+      "explanation": ".get returns the default instead of raising KeyError."
+    },
+    {
+      "id": 81,
+      "topic": "Python",
+      "difficulty": "Beginner",
+      "question": "What is [x*2 for x in range(3)]?",
+      "options": {
+        "A": "[0, 2, 4]",
+        "B": "[2, 4, 6]",
+        "C": "[0, 1, 2]",
+        "D": "[1, 2, 3]"
+      },
+      "correct_answer": "A",
+      "explanation": "range(3) is 0,1,2; doubling gives 0,2,4."
+    },
+    {
+      "id": 82,
+      "topic": "Python",
+      "difficulty": "Intermediate",
+      "question": "Which type is immutable?",
+      "options": {
+        "A": "list",
+        "B": "dict",
+        "C": "tuple",
+        "D": "set"
+      },
+      "correct_answer": "C",
+      "explanation": "Tuples cannot be changed after creation, so they can be dict keys."
+    },
+    {
+      "id": 83,
+      "topic": "Pandas",
+      "difficulty": "Intermediate",
+      "question": "df.loc[0:2] vs df.iloc[0:2] on a default index — how many rows each?",
+      "options": {
+        "A": "2 and 2",
+        "B": "3 and 2",
+        "C": "2 and 3",
+        "D": "3 and 3"
+      },
+      "correct_answer": "B",
+      "explanation": "loc is label-based and includes the end; iloc is position-based and excludes it."
+    },
+    {
+      "id": 84,
+      "topic": "Pandas",
+      "difficulty": "Beginner",
+      "question": "Which method returns the count of missing values per column?",
+      "options": {
+        "A": "df.isnull().sum()",
+        "B": "df.count()",
+        "C": "df.dropna()",
+        "D": "df.missing()"
+      },
+      "correct_answer": "A",
+      "explanation": "isnull() gives True/False; sum() counts the Trues per column."
+    },
+    {
+      "id": 85,
+      "topic": "Pandas",
+      "difficulty": "Intermediate",
+      "question": "What does df.groupby('city')['sales'].agg(['sum','mean']) return?",
+      "options": {
+        "A": "One number",
+        "B": "A DataFrame with sum and mean per city",
+        "C": "A list",
+        "D": "A Series of cities"
+      },
+      "correct_answer": "B",
+      "explanation": "agg with a list returns one column per function, indexed by group."
+    },
+    {
+      "id": 86,
+      "topic": "Pandas",
+      "difficulty": "Advanced",
+      "question": "What usually causes SettingWithCopyWarning?",
+      "options": {
+        "A": "Reading a CSV",
+        "B": "Assigning to a filtered slice of a DataFrame",
+        "C": "Using merge",
+        "D": "Sorting"
+      },
+      "correct_answer": "B",
+      "explanation": "Chained indexing may modify a copy. Use .loc[mask, col] = value or .copy()."
+    },
+    {
+      "id": 87,
+      "topic": "Pandas",
+      "difficulty": "Intermediate",
+      "question": "pd.merge(a, b, how='left', on='id') keeps which rows?",
+      "options": {
+        "A": "Only matches",
+        "B": "All rows from a",
+        "C": "All rows from b",
+        "D": "All rows from both"
+      },
+      "correct_answer": "B",
+      "explanation": "A left merge keeps every row of the left frame, filling NaN where b has no match."
+    },
+    {
+      "id": 88,
+      "topic": "Pandas",
+      "difficulty": "Beginner",
+      "question": "Which gives the number of rows and columns?",
+      "options": {
+        "A": "df.size",
+        "B": "df.shape",
+        "C": "df.len",
+        "D": "df.info"
+      },
+      "correct_answer": "B",
+      "explanation": "df.shape returns (rows, columns)."
+    },
+    {
+      "id": 89,
+      "topic": "Excel",
+      "difficulty": "Intermediate",
+      "question": "What advantage does XLOOKUP have over VLOOKUP?",
+      "options": {
+        "A": "It's faster to type only",
+        "B": "It can look left and has a built-in if-not-found value",
+        "C": "It works only on sorted data",
+        "D": "None"
+      },
+      "correct_answer": "B",
+      "explanation": "XLOOKUP searches any direction and supports a default result."
+    },
+    {
+      "id": 90,
+      "topic": "Excel",
+      "difficulty": "Beginner",
+      "question": "When copied, which reference stays fixed?",
+      "options": {
+        "A": "A1",
+        "B": "$A$1",
+        "C": "A$1 only in columns",
+        "D": "All change"
+      },
+      "correct_answer": "B",
+      "explanation": "$ before both column and row locks the reference."
+    },
+    {
+      "id": 91,
+      "topic": "Excel",
+      "difficulty": "Intermediate",
+      "question": "What does =INDEX(B:B, MATCH(\"Ravi\", A:A, 0)) do?",
+      "options": {
+        "A": "Counts Ravi",
+        "B": "Returns column B value on Ravi's row",
+        "C": "Sorts by name",
+        "D": "Finds the max"
+      },
+      "correct_answer": "B",
+      "explanation": "MATCH finds the row, INDEX fetches the value from that row."
+    },
+    {
+      "id": 92,
+      "topic": "Excel",
+      "difficulty": "Advanced",
+      "question": "What does =UNIQUE(A2:A100) do in Excel 365?",
+      "options": {
+        "A": "Highlights duplicates",
+        "B": "Spills a list of distinct values",
+        "C": "Counts unique values",
+        "D": "Deletes duplicates"
+      },
+      "correct_answer": "B",
+      "explanation": "UNIQUE is a dynamic array function that spills results into adjacent cells."
+    },
+    {
+      "id": 93,
+      "topic": "Excel",
+      "difficulty": "Intermediate",
+      "question": "Which function sums values meeting multiple conditions?",
+      "options": {
+        "A": "SUMIF",
+        "B": "SUMIFS",
+        "C": "SUMPRODUCT only",
+        "D": "COUNTIFS"
+      },
+      "correct_answer": "B",
+      "explanation": "SUMIFS(sum_range, crit_range1, crit1, ...) supports many criteria."
+    },
+    {
+      "id": 94,
+      "topic": "Excel",
+      "difficulty": "Beginner",
+      "question": "What does =IFERROR(A1/B1, 0) return if B1 is 0?",
+      "options": {
+        "A": "#DIV/0!",
+        "B": "0",
+        "C": "Blank",
+        "D": "Error"
+      },
+      "correct_answer": "B",
+      "explanation": "IFERROR replaces any error with the given fallback."
     }
   ]
 }
