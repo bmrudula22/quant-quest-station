@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { quizzes } from "@/data/quizzes";
 import { getTopic } from "@/data/topics";
 import * as Icons from "lucide-react";
-import { Brain, ArrowRight, Sparkles } from "lucide-react";
+import { Brain, ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useProgress } from "@/store/progress";
 import bank from "@/data/quizBank.json";
@@ -39,23 +39,6 @@ function QuizIndex() {
         </p>
       </div>
 
-      <Link
-        to="/quiz/bank"
-        className="group block mb-6 rounded-2xl border border-primary/40 bg-gradient-to-br from-primary/10 to-primary/5 p-5 shadow-card hover-lift"
-      >
-        <div className="flex items-center gap-3">
-          <div className="size-11 rounded-xl flex items-center justify-center bg-primary text-primary-foreground">
-            <Sparkles className="size-5" />
-          </div>
-          <div className="flex-1">
-            <div className="font-semibold">Interview prep bank</div>
-            <div className="text-xs text-muted-foreground">
-              {(bank as { questions: unknown[] }).questions.length} MCQs · filter by SQL / Python / Pandas / Excel / NumPy / Data Viz · with explanations
-            </div>
-          </div>
-          <ArrowRight className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
-        </div>
-      </Link>
 
       <Link
         to="/quiz/rapidfire"
@@ -68,7 +51,7 @@ function QuizIndex() {
           <div className="flex-1">
             <div className="font-semibold">Rapid-Fire Mode</div>
             <div className="text-xs text-muted-foreground">
-              5 / 10 / 20 questions · 45s or 60s per question · no pause, no peeking
+              {(bank as { questions: unknown[] }).questions.length} interview MCQs · 5 / 10 / 20 questions · 45s or 60s · no pause, no peeking
             </div>
           </div>
           <ArrowRight className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
