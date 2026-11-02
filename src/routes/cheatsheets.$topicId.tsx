@@ -94,8 +94,7 @@ function TopicPage() {
 
         <div className="flex gap-2 mt-5 relative">
           <Link
-            to="/quiz/$topicId"
-            params={{ topicId: topic.id }}
+            to="/quiz"
             className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors"
           >
             <Brain className="size-4" /> Take quiz
