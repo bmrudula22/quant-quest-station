@@ -57,6 +57,25 @@ function QuizIndex() {
         </div>
       </Link>
 
+      <Link
+        to="/quiz/rapidfire"
+        className="group block mb-6 rounded-2xl border border-primary/40 bg-gradient-to-br from-primary/10 to-primary/5 p-5 shadow-card hover-lift"
+      >
+        <div className="flex items-center gap-3">
+          <div className="size-11 rounded-xl flex items-center justify-center bg-primary text-primary-foreground">
+            <Icons.Zap className="size-5" />
+          </div>
+          <div className="flex-1">
+            <div className="font-semibold">Rapid-Fire Mode</div>
+            <div className="text-xs text-muted-foreground">
+              5 / 10 / 20 questions · 45s or 60s per question · no pause, no peeking
+            </div>
+          </div>
+          <ArrowRight className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
+        </div>
+      </Link>
+
+
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {Object.keys(quizzes).map((id) => {
           const t = getTopic(id);
