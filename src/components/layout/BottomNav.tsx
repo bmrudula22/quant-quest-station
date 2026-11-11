@@ -1,12 +1,12 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Home, BookOpen, Brain, Bookmark, BarChart3 } from "lucide-react";
+import { Home, Map, BookOpen, Brain, BarChart3 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const items = [
   { to: "/", label: "Home", icon: Home },
   { to: "/cheatsheets", label: "Sheets", icon: BookOpen },
   { to: "/quiz", label: "Quiz", icon: Brain },
-  { to: "/favorites", label: "Saved", icon: Bookmark },
+  { to: "/roadmap", label: "Quest", icon: Map },
   { to: "/progress", label: "Me", icon: BarChart3 },
 ] as const;
 

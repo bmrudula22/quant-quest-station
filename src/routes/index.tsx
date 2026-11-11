@@ -73,6 +73,12 @@ function Home() {
             >
               Take a quiz
             </Link>
+            <Link
+              to="/roadmap"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/15 backdrop-blur border border-white/30 font-medium hover:bg-white/25 transition-colors"
+            >
+              🗺️ Play the Quest Map
+            </Link>
           </div>
         </div>
       </section>

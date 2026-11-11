@@ -14,6 +14,7 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as FavoritesRouteImport } from './routes/favorites'
 import { Route as FeedbackRouteImport } from './routes/feedback'
 import { Route as ProgressRouteImport } from './routes/progress'
+import { Route as RoadmapRouteImport } from './routes/roadmap'
 import { Route as CheatsheetsIndexRouteImport } from './routes/cheatsheets.index'
 import { Route as CheatsheetsTopicIdRouteImport } from './routes/cheatsheets.$topicId'
 import { Route as InterviewIndexRouteImport } from './routes/interview.index'
@@ -45,6 +46,11 @@ const FeedbackRoute = FeedbackRouteImport.update({
 const ProgressRoute = ProgressRouteImport.update({
   id: '/progress',
   path: '/progress',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RoadmapRoute = RoadmapRouteImport.update({
+  id: '/roadmap',
+  path: '/roadmap',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CheatsheetsIndexRoute = CheatsheetsIndexRouteImport.update({
@@ -89,6 +95,7 @@ export interface FileRoutesByFullPath {
   '/favorites': typeof FavoritesRoute
   '/feedback': typeof FeedbackRoute
   '/progress': typeof ProgressRoute
+  '/roadmap': typeof RoadmapRoute
   '/cheatsheets/$topicId': typeof CheatsheetsTopicIdRoute
   '/interview/$topicId': typeof InterviewTopicIdRoute
   '/quiz/$topicId': typeof QuizTopicIdRoute
@@ -103,6 +110,7 @@ export interface FileRoutesByTo {
   '/favorites': typeof FavoritesRoute
   '/feedback': typeof FeedbackRoute
   '/progress': typeof ProgressRoute
+  '/roadmap': typeof RoadmapRoute
   '/cheatsheets/$topicId': typeof CheatsheetsTopicIdRoute
   '/interview/$topicId': typeof InterviewTopicIdRoute
   '/quiz/$topicId': typeof QuizTopicIdRoute
@@ -118,6 +126,7 @@ export interface FileRoutesById {
   '/favorites': typeof FavoritesRoute
   '/feedback': typeof FeedbackRoute
   '/progress': typeof ProgressRoute
+  '/roadmap': typeof RoadmapRoute
   '/cheatsheets/$topicId': typeof CheatsheetsTopicIdRoute
   '/interview/$topicId': typeof InterviewTopicIdRoute
   '/quiz/$topicId': typeof QuizTopicIdRoute
@@ -134,6 +143,7 @@ export interface FileRouteTypes {
     | '/favorites'
     | '/feedback'
     | '/progress'
+    | '/roadmap'
     | '/cheatsheets/$topicId'
     | '/interview/$topicId'
     | '/quiz/$topicId'
@@ -148,6 +158,7 @@ export interface FileRouteTypes {
     | '/favorites'
     | '/feedback'
     | '/progress'
+    | '/roadmap'
     | '/cheatsheets/$topicId'
     | '/interview/$topicId'
     | '/quiz/$topicId'
@@ -162,6 +173,7 @@ export interface FileRouteTypes {
     | '/favorites'
     | '/feedback'
     | '/progress'
+    | '/roadmap'
     | '/cheatsheets/$topicId'
     | '/interview/$topicId'
     | '/quiz/$topicId'
@@ -177,6 +189,7 @@ export interface RootRouteChildren {
   FavoritesRoute: typeof FavoritesRoute
   FeedbackRoute: typeof FeedbackRoute
   ProgressRoute: typeof ProgressRoute
+  RoadmapRoute: typeof RoadmapRoute
   CheatsheetsTopicIdRoute: typeof CheatsheetsTopicIdRoute
   InterviewTopicIdRoute: typeof InterviewTopicIdRoute
   QuizTopicIdRoute: typeof QuizTopicIdRoute
@@ -221,6 +234,13 @@ declare module '@tanstack/react-router' {
       path: '/progress'
       fullPath: '/progress'
       preLoaderRoute: typeof ProgressRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/roadmap': {
+      id: '/roadmap'
+      path: '/roadmap'
+      fullPath: '/roadmap'
+      preLoaderRoute: typeof RoadmapRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/cheatsheets/': {
@@ -281,6 +301,7 @@ const rootRouteChildren: RootRouteChildren = {
   FavoritesRoute: FavoritesRoute,
   FeedbackRoute: FeedbackRoute,
   ProgressRoute: ProgressRoute,
+  RoadmapRoute: RoadmapRoute,
   CheatsheetsTopicIdRoute: CheatsheetsTopicIdRoute,
   InterviewTopicIdRoute: InterviewTopicIdRoute,
   QuizTopicIdRoute: QuizTopicIdRoute,
