@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import type { User } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
+import { useProgress } from "@/store/progress";
 
 export function useAuth() {
   const [user, setUser] = useState<User | null>(null);
@@ -25,6 +26,10 @@ export function useAuth() {
       sub.subscription.unsubscribe();
     };
   }, []);
+
+  useEffect(() => {
+    if (!loading) useProgress.getState().setSignedIn(!!user);
+  }, [user, loading]);
 
   const signOut = () => supabase.auth.signOut();
 
