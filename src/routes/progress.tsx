@@ -1,7 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useProgress } from "@/store/progress";
 import { topics, getTopic } from "@/data/topics";
-import { Flame, BookOpen, Brain, Trophy, RotateCcw } from "lucide-react";
+import { Flame, BookOpen, Brain, Trophy } from "lucide-react";
+import { ResetAppDialog } from "@/components/ResetAppDialog";
 import { XPBar } from "@/components/XPBar";
 import { ActivityHeatmap } from "@/components/ActivityHeatmap";
 import { SkillRadar } from "@/components/SkillRadar";
@@ -22,7 +23,7 @@ export const Route = createFileRoute("/progress")({
 
 function ProgressPage() {
   const state = useProgress();
-  const { read, scores, streak, reset } = state;
+  const { read, scores, streak } = state;
   const readKeys = Object.keys(read);
   const totalRead = readKeys.length;
 
@@ -107,14 +108,11 @@ function ProgressPage() {
         </section>
       )}
 
-      <button
-        onClick={() => {
-          if (confirm("Reset all progress? This cannot be undone.")) reset();
-        }}
-        className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-destructive transition-colors"
-      >
-        <RotateCcw className="size-4" /> Reset progress
-      </button>
+      <section className="rounded-2xl border border-destructive/30 bg-destructive/5 p-5">
+        <h2 className="text-lg font-semibold">Danger zone</h2>
+        <p className="text-sm text-muted-foreground mt-1 mb-4">Delete all progress, Quest Map stars, favorites and feedback saved in this browser.</p>
+        <ResetAppDialog />
+      </section>
     </div>
   );
 }
