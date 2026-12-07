@@ -9,8 +9,10 @@ export const Route = createFileRoute("/interview/")({
     meta: [
       { title: "Interview Preparation — Data Analyst Pocket Cheat Sheet" },
       { name: "description", content: "Common data analyst interview questions for SQL, Python, Pandas and Excel." },
-      { property: "og:title", content: "Interview Preparation" },
+      { property: "og:title", content: "Interview Preparation — Data Analyst Pocket Cheat Sheet" },
       { property: "og:description", content: "Common data analyst interview questions and answers." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: InterviewIndex,

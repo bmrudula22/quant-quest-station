@@ -59,6 +59,7 @@ export function QuizArena() {
   const [xp, setXp] = useState(0);
   const awardXp = useProgress((s) => s.awardXp);
   const lockRef = useRef(false);
+  const completedRef = useRef(false);
 
   const pool = QUESTIONS.filter((q) => topic === "All" || q.topic === topic);
 
@@ -69,6 +70,7 @@ export function QuizArena() {
     setXp(0);
     setAnswered(null);
     lockRef.current = false;
+    completedRef.current = false;
     setLeft(seconds);
     setPhase("play");
   };
@@ -100,6 +102,15 @@ export function QuizArena() {
 
   const next = () => {
     if (idx + 1 >= round.length) {
+      if (completedRef.current) return;
+      completedRef.current = true;
+      const topicIds: Record<Topic, string> = { SQL: "sql", Python: "python", Pandas: "pandas", Excel: "excel", NumPy: "numpy", "Data Visualization": "viz" };
+      useProgress.getState().saveQuiz({
+        topicId: topic === "All" ? "Mixed topics" : topicIds[topic],
+        score: results.filter((r) => r.correct).length,
+        total: round.length,
+        at: Date.now(),
+      });
       setPhase("done");
       return;
     }

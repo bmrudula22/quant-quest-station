@@ -13,8 +13,10 @@ export const Route = createFileRoute("/cheatsheets/")({
     meta: [
       { title: "Cheat Sheets — Data Analyst Pocket Cheat Sheet" },
       { name: "description", content: "Browse cheat sheets for SQL, Python, Pandas, Excel and more." },
-      { property: "og:title", content: "Cheat Sheets" },
+      { property: "og:title", content: "Cheat Sheets — Data Analyst Pocket Cheat Sheet" },
       { property: "og:description", content: "Browse cheat sheets for SQL, Python, Pandas, Excel and more." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: CheatSheetsIndex,

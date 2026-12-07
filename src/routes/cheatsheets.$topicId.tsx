@@ -22,6 +22,8 @@ export const Route = createFileRoute("/cheatsheets/$topicId")({
       { name: "description", content: loaderData?.topic.description ?? "" },
       { property: "og:title", content: `${loaderData?.topic.title} Cheat Sheet` },
       { property: "og:description", content: loaderData?.topic.description ?? "" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   notFoundComponent: () => (

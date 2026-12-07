@@ -17,6 +17,8 @@ export const Route = createFileRoute("/interview/$topicId")({
       { name: "description", content: `Common ${loaderData?.topic.title} interview questions for data analysts.` },
       { property: "og:title", content: `${loaderData?.topic.title} Interview Questions` },
       { property: "og:description", content: `Common ${loaderData?.topic.title} interview questions for data analysts.` },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   notFoundComponent: () => (

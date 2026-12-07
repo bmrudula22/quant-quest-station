@@ -19,6 +19,8 @@ export const Route = createFileRoute("/")({
       { name: "description", content: "Your dashboard for SQL, Python, Pandas and Excel cheat sheets, quizzes and interview prep." },
       { property: "og:title", content: "Data Analyst Pocket Cheat Sheet" },
       { property: "og:description", content: "Cheat sheets, interview prep, quizzes for data analysts." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Home,

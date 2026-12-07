@@ -7,8 +7,10 @@ export const Route = createFileRoute("/favorites")({
     meta: [
       { title: "Favorites — Data Analyst Pocket Cheat Sheet" },
       { name: "description", content: "Your bookmarked cheat sheets, sections and interview questions." },
-      { property: "og:title", content: "Favorites" },
+      { property: "og:title", content: "Favorites — Data Analyst Pocket Cheat Sheet" },
       { property: "og:description", content: "Your bookmarked cheat sheets, sections and interview questions." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Favorites,

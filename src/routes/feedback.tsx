@@ -12,11 +12,13 @@ export const Route = createFileRoute("/feedback")({
         content:
           "Share suggestions, report issues, give learning feedback, or request new topics.",
       },
-      { property: "og:title", content: "Feedback" },
+      { property: "og:title", content: "Feedback — Data Analyst Pocket Cheat Sheet" },
       {
         property: "og:description",
         content: "Help shape the platform with your feedback.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: FeedbackPage,
