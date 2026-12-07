@@ -16,6 +16,8 @@ export const Route = createFileRoute("/progress")({
       { name: "description", content: "Track your XP, learning streak, completed sections and quiz scores." },
       { property: "og:title", content: "Your Progress" },
       { property: "og:description", content: "Track your XP, learning streak, completed sections and quiz scores." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: ProgressPage,
@@ -41,7 +43,7 @@ function ProgressPage() {
     <div className="px-4 lg:px-8 py-6 lg:py-8 max-w-5xl mx-auto space-y-8">
       <div>
         <h1 className="text-2xl lg:text-3xl font-bold">Your progress</h1>
-        <p className="text-sm text-muted-foreground mt-1">Everything is stored locally in your browser.</p>
+        <p className="text-sm text-muted-foreground mt-1">Your learning counts from the first step, with or without an account.</p>
       </div>
 
       <XPBar />

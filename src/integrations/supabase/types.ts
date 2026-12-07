@@ -45,6 +45,25 @@ export type Database = {
         }
         Relationships: []
       }
+      learning_progress: {
+        Row: {
+          snapshot: NonNullable<Json>
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          snapshot?: NonNullable<Json>
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          snapshot?: NonNullable<Json>
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never

@@ -7,11 +7,13 @@ import { toast } from "sonner";
 import { SearchPalette } from "@/components/SearchPalette";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/use-auth";
+import { useProgressSync } from "@/hooks/use-progress-sync";
 
 export function Topbar() {
   const { theme, toggle } = useTheme();
   const [open, setOpen] = useState(false);
   const { user, loading, signOut } = useAuth();
+  useProgressSync(user?.id, loading);
   const navigate = useNavigate();
   const queryClient = useQueryClient();
 
@@ -69,7 +71,7 @@ export function Topbar() {
               <div className="flex items-center gap-1.5">
                 <div
                   className="size-8 rounded-full overflow-hidden border border-border bg-secondary flex items-center justify-center"
-                  title={user.email ?? undefined}
+                  title="Signed in"
                 >
                   {user.user_metadata?.avatar_url ? (
                     <img

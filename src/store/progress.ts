@@ -54,17 +54,6 @@ export interface ProgressState {
   setSignedIn: (v: boolean) => void;
 }
 
-let guestNoticeShown = false;
-function guestXpNotice() {
-  if (typeof window === "undefined" || guestNoticeShown) return;
-  guestNoticeShown = true;
-  toast("Sign in to earn XP", {
-    description: "XP, streaks and levels are saved only when you're signed in.",
-    action: { label: "Sign in", onClick: () => window.location.assign("/auth") },
-    duration: 4000,
-  });
-}
-
 const todayKey = () => new Date().toISOString().slice(0, 10);
 
 function recordDay(history: Record<string, DayEntry>, xp: number, sections: number): Record<string, DayEntry> {
@@ -119,7 +108,6 @@ export const useProgress = create<ProgressState>()(
         get().pingStreak();
       },
       pingStreak: () => {
-        if (!get().signedIn) return;
         const today = todayKey();
         const { streak } = get();
         if (streak.lastDay === today) return;
@@ -141,10 +129,6 @@ export const useProgress = create<ProgressState>()(
         });
       },
       awardXp: (amount, reason) => {
-        if (!get().signedIn) {
-          guestXpNotice();
-          return { leveledUp: false, level: get().level };
-        }
         const prevLevel = get().level;
         const xp = get().xp + amount;
         const level = levelFromXp(xp);

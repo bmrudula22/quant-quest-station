@@ -1,29 +1,12 @@
 import { useProgress } from "@/store/progress";
 import { levelProgress } from "@/lib/xp";
-import { Zap, Lock } from "lucide-react";
-import { Link } from "@tanstack/react-router";
+import { Zap } from "lucide-react";
+import { ProgressSaveStatus } from "@/components/ProgressSaveStatus";
 import { cn } from "@/lib/utils";
 
 export function XPBar({ compact = false, className }: { compact?: boolean; className?: string }) {
   const xp = useProgress((s) => s.xp);
-  const signedIn = useProgress((s) => s.signedIn);
   const { level, intoLevel, spanLevel, pct, toNext } = levelProgress(xp);
-
-  if (!signedIn) {
-    return (
-      <Link
-        to="/auth"
-        className={cn(
-          "flex items-center gap-2 rounded-xl border border-border bg-card text-muted-foreground hover:text-foreground transition-colors",
-          compact ? "px-2.5 py-1.5 text-xs" : "p-5 text-sm shadow-card",
-          className,
-        )}
-      >
-        <Lock className="size-4 shrink-0" />
-        <span>Sign in to earn XP &amp; streaks</span>
-      </Link>
-    );
-  }
 
   if (compact) {
     return (
@@ -68,6 +51,7 @@ export function XPBar({ compact = false, className }: { compact?: boolean; class
           />
         </div>
       </div>
+      <ProgressSaveStatus />
     </div>
   );
 }

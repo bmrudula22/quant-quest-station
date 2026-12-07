@@ -8,6 +8,13 @@
       "when": 1793209369985,
       "tag": "0000_create_feedback",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796668428351,
+      "tag": "0001_learning_progress_sync",
+      "breakpoints": true
     }
   ]
 }
